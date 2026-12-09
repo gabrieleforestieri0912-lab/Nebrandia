@@ -11,6 +11,6 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: SITE.colors.mist,
     theme_color: SITE.colors.ink,
     lang: 'it',
-    icons: [{ src: '/nebrandia.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+    icons: [{ src: '/nebrandia-mark.png', sizes: '256x256', type: 'image/png', purpose: 'any' }],
   }
 }

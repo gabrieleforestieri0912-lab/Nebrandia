@@ -4,70 +4,38 @@ import { useState } from "react";
 import { Check, ArrowRight, Loader2 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
+import { useLanguage } from "@/context/LanguageContext";
+import type { Lang } from "@/lib/i18n/config";
 
-const plans = [
-  {
-    name: "Free",
-    price: "0",
-    description: "Per definire il tuo brand e iniziare a pubblicare con costanza.",
-    features: [
-      "Brand kit completo",
-      "Calendario editoriale",
-      "3 richieste AI al giorno",
-      "1 piattaforma collegata",
-      "Report settimanale",
-    ],
-    planId: "free",
-  },
-  {
-    name: "Pro",
-    price: "9.99",
-    description: "Per chi pubblica ogni settimana e vuole crescere con metodo.",
-    features: [
-      "Tutto il piano Free",
-      "Richieste AI illimitate",
-      "2 piattaforme collegate",
-      "Studio AI: hook, caption e script",
-      "Piano editoriale generato dall’AI",
-      "Strategia aggiornata ogni settimana",
-      "Export CSV",
-    ],
-    planId: "pro",
-  },
-  {
-    name: "Business",
-    price: "19.99",
-    description: "Per freelance e piccoli team che gestiscono più profili.",
-    features: [
-      "Tutto il piano Pro",
-      "Tutte le piattaforme",
-      "Fino a 3 membri del team",
-      "Analisi dei competitor",
-      "Report personalizzati",
-      "Onboarding dedicato",
-    ],
-    planId: "business",
-  },
-  {
-    name: "Enterprise",
-    price: "29.99",
-    description: "Per agenzie che curano il brand di più persone.",
-    features: [
-      "Tutto il piano Business",
-      "Membri del team illimitati",
-      "Accesso API",
-      "Account manager dedicato",
-      "Formazione per il team",
-      "Integrazioni su misura",
-    ],
-    planId: "enterprise",
-  },
-];
+type Plan = { name: string; price: string; description: string; features: string[]; planId: string }
+
+const PLANS: Record<Lang, Plan[]> = {
+  it: [
+    { name: "Free", price: "0", planId: "free", description: "Per definire il tuo brand e iniziare a pubblicare con costanza.", features: ["Brand kit completo", "Calendario editoriale", "3 richieste AI al giorno", "1 piattaforma collegata", "Report settimanale"] },
+    { name: "Pro", price: "9.99", planId: "pro", description: "Per chi pubblica ogni settimana e vuole crescere con metodo.", features: ["Tutto il piano Free", "Richieste AI illimitate", "2 piattaforme collegate", "Studio AI: hook, caption e script", "Piano editoriale generato dall’AI", "Strategia aggiornata ogni settimana", "Export CSV"] },
+    { name: "Business", price: "19.99", planId: "business", description: "Per freelance e piccoli team che gestiscono più profili.", features: ["Tutto il piano Pro", "Tutte le piattaforme", "Fino a 3 membri del team", "Analisi dei competitor", "Report personalizzati", "Onboarding dedicato"] },
+    { name: "Enterprise", price: "29.99", planId: "enterprise", description: "Per agenzie che curano il brand di più persone.", features: ["Tutto il piano Business", "Membri del team illimitati", "Accesso API", "Account manager dedicato", "Formazione per il team", "Integrazioni su misura"] },
+  ],
+  en: [
+    { name: "Free", price: "0", planId: "free", description: "To define your brand and start posting consistently.", features: ["Full brand kit", "Editorial calendar", "3 AI requests a day", "1 connected platform", "Weekly report"] },
+    { name: "Pro", price: "9.99", planId: "pro", description: "For people who post every week and want to grow with a method.", features: ["Everything in Free", "Unlimited AI requests", "2 connected platforms", "AI studio: hooks, captions and scripts", "AI-generated editorial plan", "Strategy refreshed every week", "CSV export"] },
+    { name: "Business", price: "19.99", planId: "business", description: "For freelancers and small teams managing several profiles.", features: ["Everything in Pro", "All platforms", "Up to 3 team members", "Competitor analysis", "Custom reports", "Dedicated onboarding"] },
+    { name: "Enterprise", price: "29.99", planId: "enterprise", description: "For agencies running several people’s brands.", features: ["Everything in Business", "Unlimited team members", "API access", "Dedicated account manager", "Team training", "Custom integrations"] },
+  ],
+};
+
+const COPY = {
+  it: { title: "Prezzi semplici, senza vincoli.", lede: "Parti gratis, passa a un piano a pagamento quando pubblichi con regolarità. Disdici quando vuoi dalle impostazioni. Tutti i prezzi sono mensili.", popular: "Il più scelto", month: "/mese", redirecting: "Reindirizzamento…", current: "Il tuo piano", start: "Inizia gratis", upgrade: "Passa a" },
+  en: { title: "Simple pricing, no lock-in.", lede: "Start free and upgrade once you post regularly. Cancel anytime from settings. All prices are monthly.", popular: "Most popular", month: "/month", redirecting: "Redirecting…", current: "Your plan", start: "Start free", upgrade: "Upgrade to" },
+};
 
 export default function PricingSection() {
   const { user } = useAuth();
   const router = useRouter();
   const [loading, setLoading] = useState<string | null>(null);
+  const { language } = useLanguage();
+  const plans = PLANS[language];
+  const c = COPY[language];
 
   async function handleCheckout(planId: string) {
     if (!user) {
@@ -108,10 +76,9 @@ export default function PricingSection() {
     <section id="pricing" className="nb-section scroll-mt-16">
       <div className="nb-container">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 className="nb-h2 lg:col-span-7">Prezzi semplici, senza vincoli.</h2>
+          <h2 className="nb-h2 lg:col-span-7">{c.title}</h2>
           <p className="text-slate leading-relaxed lg:col-span-5">
-            Parti gratis, passa a un piano a pagamento quando pubblichi con regolarità. Disdici quando vuoi dalle
-            impostazioni. Tutti i prezzi sono mensili.
+            {c.lede}
           </p>
         </div>
 
@@ -123,23 +90,23 @@ export default function PricingSection() {
               <div
                 key={plan.planId}
                 className={`group relative flex flex-col p-7 lg:p-8 transition-colors duration-300 ${
-                  featured ? "bg-ink text-mist" : "bg-paper hover:bg-[#FAFAFD]"
+                  featured ? "bg-night text-snow" : "bg-paper hover:bg-mist"
                 }`}
               >
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="font-display text-2xl font-bold tracking-tight">{plan.name}</h3>
                   {featured && (
-                    <span className="rounded-md bg-coral px-2 py-1 text-xs font-medium text-white">Il più scelto</span>
+                    <span className="rounded-md bg-flame px-2 py-1 text-xs font-medium text-white">{c.popular}</span>
                   )}
                 </div>
-                <p className={`mt-2 min-h-[3rem] text-sm leading-relaxed ${featured ? "text-mist/65" : "text-slate"}`}>
+                <p className={`mt-2 min-h-[3rem] text-sm leading-relaxed ${featured ? "text-snow/65" : "text-slate"}`}>
                   {plan.description}
                 </p>
                 <p className="mt-7 flex items-baseline gap-1">
                   <span className="font-display text-5xl font-bold tracking-[-0.04em]">
-                    {plan.price.replace(".", ",")}€
+                    {language === "it" ? `${plan.price.replace(".", ",")}€` : `€${plan.price}`}
                   </span>
-                  <span className={`text-sm ${featured ? "text-mist/60" : "text-slate"}`}>/mese</span>
+                  <span className={`text-sm ${featured ? "text-snow/60" : "text-slate"}`}>{c.month}</span>
                 </p>
 
                 <button
@@ -152,15 +119,15 @@ export default function PricingSection() {
                   {loading === plan.planId ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Reindirizzamento…
+                      {c.redirecting}
                     </>
                   ) : isCurrent ? (
-                    "Il tuo piano"
+                    c.current
                   ) : plan.planId === "free" ? (
-                    "Inizia gratis"
+                    c.start
                   ) : (
                     <>
-                      Passa a {plan.name}
+                      {c.upgrade} {plan.name}
                       <ArrowRight className="nb-btn__icon h-4 w-4" />
                     </>
                   )}
@@ -169,8 +136,8 @@ export default function PricingSection() {
                 <ul className={`mt-8 space-y-3 border-t pt-7 ${featured ? "border-white/10" : "border-line"}`}>
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-3 text-sm">
-                      <Check size={16} className={`mt-0.5 shrink-0 ${featured ? "text-wisteria" : "text-coral"}`} />
-                      <span className={featured ? "text-mist/85" : ""}>{feature}</span>
+                      <Check size={16} className={`mt-0.5 shrink-0 ${featured ? "text-tide" : "text-flame"}`} />
+                      <span className={featured ? "text-snow/85" : ""}>{feature}</span>
                     </li>
                   ))}
                 </ul>

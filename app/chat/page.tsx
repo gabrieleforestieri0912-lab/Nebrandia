@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   ArrowDown, TrendingUp, Clock, Lightbulb, PanelLeftOpen
 } from 'lucide-react'
-import { useLanguage } from '@/context/LanguageContext'
+import { useLanguage, useTx } from '@/context/LanguageContext'
 import ChatSidebar from '@/components/chat/ChatSidebar'
 import ChatMessage from '@/components/chat/ChatMessage'
 import ChatInput from '@/components/chat/ChatInput'
@@ -51,6 +51,7 @@ function saveChats(chats: Chat[]) {
 }
 
 export default function ChatPage() {
+  const tx = useTx()
   const { user, loading: authLoading } = useAuth()
   const { t } = useLanguage()
   const router = useRouter()
@@ -223,30 +224,30 @@ export default function ChatPage() {
 
   if (authLoading) {
     return (
-      <div className="h-screen flex bg-gray-50">
-        <aside className="w-64 bg-white border-r border-gray-200 hidden lg:flex flex-col flex-shrink-0">
+      <div className="h-screen flex bg-ink/[0.03]">
+        <aside className="w-64 bg-paper border-r border-line hidden lg:flex flex-col flex-shrink-0">
           <div className="p-4 space-y-4">
-            <div className="h-4 bg-gray-100 rounded w-24 animate-pulse" />
-            <div className="h-10 bg-gray-100 rounded-xl animate-pulse" />
+            <div className="h-4 bg-ink/5 rounded w-24 animate-pulse" />
+            <div className="h-10 bg-ink/5 rounded-xl animate-pulse" />
           </div>
           <div className="flex-1 px-3 space-y-2">
-            {[...Array(5)].map((_, i) => <div key={i} className="h-12 bg-gray-100 rounded-xl animate-pulse" />)}
+            {[...Array(5)].map((_, i) => <div key={i} className="h-12 bg-ink/5 rounded-xl animate-pulse" />)}
           </div>
         </aside>
         <div className="flex-1 flex flex-col">
-          <div className="h-16 border-b border-gray-200 bg-white flex items-center px-6">
+          <div className="h-16 border-b border-line bg-paper flex items-center px-6">
             <div className="flex items-center gap-3">
-              <div className="h-5 w-5 bg-gray-100 rounded animate-pulse" />
-              <div className="h-5 bg-gray-100 rounded w-24 animate-pulse" />
+              <div className="h-5 w-5 bg-ink/5 rounded animate-pulse" />
+              <div className="h-5 bg-ink/5 rounded w-24 animate-pulse" />
             </div>
           </div>
           <div className="flex-1 flex items-center justify-center">
             <div className="text-center space-y-4">
-              <div className="w-16 h-16 bg-gray-100 rounded-2xl mx-auto animate-pulse" />
-              <div className="h-6 bg-gray-100 rounded w-48 mx-auto animate-pulse" />
-              <div className="h-4 bg-gray-100 rounded w-64 mx-auto animate-pulse" />
+              <div className="w-16 h-16 bg-ink/5 rounded-2xl mx-auto animate-pulse" />
+              <div className="h-6 bg-ink/5 rounded w-48 mx-auto animate-pulse" />
+              <div className="h-4 bg-ink/5 rounded w-64 mx-auto animate-pulse" />
               <div className="grid grid-cols-2 gap-3 max-w-md mx-auto mt-6">
-                {[...Array(4)].map((_, i) => <div key={i} className="h-12 bg-gray-100 rounded-xl animate-pulse" />)}
+                {[...Array(4)].map((_, i) => <div key={i} className="h-12 bg-ink/5 rounded-xl animate-pulse" />)}
               </div>
             </div>
           </div>
@@ -258,13 +259,13 @@ export default function ChatPage() {
   if (!user) return null
 
   return (
-    <div className="h-screen flex bg-gray-50 text-gray-900">
+    <div className="h-screen flex bg-ink/[0.03] text-ink">
       {!isSidebarOpen && (
         <>
-          <button onClick={() => setIsSidebarOpen(true)} className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-white rounded-lg shadow-md">
+          <button onClick={() => setIsSidebarOpen(true)} className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-paper rounded-lg shadow-md">
             <PanelLeftOpen className="w-5 h-5" />
           </button>
-          <div className="lg:hidden fixed top-4 right-4 z-50 bg-white rounded-xl shadow-md">
+          <div className="lg:hidden fixed top-4 right-4 z-50 bg-paper rounded-xl shadow-md">
             <ReplayTourButton t={t} onClick={() => setTourOpen(true)} />
           </div>
         </>
@@ -306,8 +307,8 @@ export default function ChatPage() {
       <div className="flex-1 flex flex-col min-w-0">
         {!isDesktopSidebarOpen && (
           <button onClick={() => setIsDesktopSidebarOpen(true)}
-            className="hidden lg:flex fixed top-4 left-4 z-30 p-2 bg-white rounded-xl shadow-md hover:bg-gray-50 transition-colors text-gray-500"
-            title="Apri sidebar">
+            className="hidden lg:flex fixed top-4 left-4 z-30 p-2 bg-paper rounded-xl shadow-md hover:bg-ink/[0.03] transition-colors text-slate"
+            title={tx({ it: "Apri sidebar", en: "Open sidebar" })}>
             <PanelLeftOpen className="w-5 h-5" />
           </button>
         )}
@@ -320,7 +321,7 @@ export default function ChatPage() {
           {messages.length === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center px-4">
               <div className="text-center mb-10">
-                <h2 className="text-3xl font-normal bg-coral bg-clip-text text-transparent">{t('chat.subtitle')}</h2>
+                <h2 className="text-3xl font-normal bg-flame bg-clip-text text-transparent">{t('chat.subtitle')}</h2>
               </div>
               <div className="w-full max-w-3xl">
                 <ChatInput value={input} isLoading={isLoading} messageQueue={messageQueue} attachedFile={attachedFile}
@@ -338,7 +339,7 @@ export default function ChatPage() {
                   const IconComp = tip.icon
                   return (
                     <button key={i} onClick={() => sendMessage(tip.text)}
-                      className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-600 text-sm font-medium hover:text-[#E4405F] hover:border-[#E4405F] hover:shadow-sm transition-all">
+                      className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-paper border border-line text-slate text-sm font-medium hover:text-flame hover:border-flame hover:shadow-sm transition-all">
                       <IconComp size={16} /><span className="truncate">{tip.text}</span>
                     </button>
                   )
@@ -358,14 +359,14 @@ export default function ChatPage() {
                   </AnimatePresence>
                   {isLoading && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-4">
-                      <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center overflow-hidden p-1">
-                        <img src="/nebrandia.svg" alt="AI" className="w-full h-full object-contain" />
+                      <div className="w-8 h-8 rounded-full bg-ink/5 flex items-center justify-center overflow-hidden p-1">
+                        <img src="/nebrandia-mark.webp" alt="AI" className="w-full h-full object-contain" />
                       </div>
-                      <div className="bg-white border border-gray-200 rounded-2xl p-4">
+                      <div className="bg-paper border border-line rounded-2xl p-4">
                         <div className="flex gap-1">
-                          <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                          <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                          <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                          <span className="w-2 h-2 bg-ink/30 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                          <span className="w-2 h-2 bg-ink/30 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                          <span className="w-2 h-2 bg-ink/30 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
                         </div>
                       </div>
                     </motion.div>
@@ -375,7 +376,7 @@ export default function ChatPage() {
                 {showScrollButton && (
                   <motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}
                     onClick={scrollToBottom}
-                    className="fixed bottom-28 right-8 lg:right-12 p-3 bg-white border border-gray-200 shadow-lg rounded-full text-gray-500 hover:text-gray-900 transition-colors z-10">
+                    className="fixed bottom-28 right-8 lg:right-12 p-3 bg-paper border border-line shadow-lg rounded-full text-slate hover:text-ink transition-colors z-10">
                     <ArrowDown className="w-5 h-5" />
                   </motion.button>
                 )}

@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect, useRef, ReactNode } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
+import { useTx } from '@/context/LanguageContext'
 
 const SLICE_COUNT = 8
 
@@ -43,7 +45,7 @@ const AuthSliceAnimation = ({ isAnimating }: { isAnimating: boolean }) => (
           initial="initial"
           animate="animate"
           exit="exit"
-          className="absolute top-0 h-full bg-coral/10"
+          className="absolute top-0 h-full bg-flame/10"
           style={{
             left: `${(i * 100) / SLICE_COUNT}%`,
             width: `${100 / SLICE_COUNT}%`,
@@ -57,6 +59,7 @@ const AuthSliceAnimation = ({ isAnimating }: { isAnimating: boolean }) => (
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname()
+  const tx = useTx()
   const [isAnimating, setIsAnimating] = useState(false)
   const prevPathname = useRef(pathname)
 
@@ -75,7 +78,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="h-screen bg-mist flex flex-col lg:flex-row overflow-hidden relative">
       <Link href="/" className="nb-link absolute top-5 left-5 z-30 text-sm text-slate hover:text-ink transition-colors">
-        ← Torna alla home
+        ← {tx({ it: 'Torna alla home', en: 'Back to home' })}
       </Link>
       <AnimatePresence mode="wait">
         <motion.div
@@ -101,10 +104,12 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         </motion.div>
       </AnimatePresence>
 
-      <div className="hidden lg:flex flex-1 bg-ink text-mist items-end p-14 overflow-hidden relative">
-        <svg aria-hidden="true" viewBox="0 0 400 400" className="absolute -right-24 -top-24 h-[520px] w-[520px] text-white/[0.06]">
-          <path d="M80 330V70l240 260V70" fill="none" stroke="currentColor" strokeWidth="40" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+      <div className="hidden lg:flex flex-1 bg-night text-snow items-end p-14 overflow-hidden relative">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-16 h-[460px] w-[460px] rotate-[-12deg]">
+          <div className="absolute inset-[20%] rounded-full bg-flame/25 blur-3xl" />
+          <div className="absolute inset-[26%] translate-x-[16%] rounded-full bg-tide/20 blur-3xl" />
+          <Image src="/nebrandia-mark.webp" alt="" fill sizes="460px" className="relative object-contain opacity-95" />
+        </div>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -112,10 +117,10 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           className="relative max-w-md"
         >
           <p className="font-display text-4xl font-bold leading-[1.05] tracking-tight">
-            Definisci chi sei. Pianifica cosa dici. Misura cosa funziona.
+            {tx({ it: 'Definisci chi sei. Pianifica cosa dici. Misura cosa funziona.', en: 'Define who you are. Plan what you say. Measure what works.' })}
           </p>
-          <p className="mt-6 text-mist/60 leading-relaxed">
-            Brand kit, calendario editoriale, studio AI e analytics di Instagram, TikTok e YouTube in un solo posto.
+          <p className="mt-6 text-snow/60 leading-relaxed">
+            {tx({ it: 'Brand kit, calendario editoriale, studio AI e analytics di Instagram, TikTok e YouTube in un solo posto.', en: 'Brand kit, editorial calendar, AI studio and Instagram, TikTok and YouTube analytics in one place.' })}
           </p>
         </motion.div>
       </div>

@@ -7,19 +7,38 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import Logo from '@/components/brand/Logo'
+import ThemeToggle from '@/components/ThemeToggle'
+import { useLanguage } from '@/context/LanguageContext'
 
-const links = [
-  { href: '/#prodotto', label: 'Prodotto' },
-  { href: '/#metodo', label: 'Metodo' },
-  { href: '/pricing', label: 'Prezzi' },
-  { href: '/changelog', label: 'Novità' },
-  { href: '/help', label: 'Aiuto' },
-]
+const LINKS = {
+  it: [
+    { href: '/#prodotto', label: 'Prodotto' },
+    { href: '/#metodo', label: 'Metodo' },
+    { href: '/pricing', label: 'Prezzi' },
+    { href: '/changelog', label: 'Novità' },
+    { href: '/help', label: 'Aiuto' },
+  ],
+  en: [
+    { href: '/#prodotto', label: 'Product' },
+    { href: '/#metodo', label: 'Method' },
+    { href: '/pricing', label: 'Pricing' },
+    { href: '/changelog', label: "What's new" },
+    { href: '/help', label: 'Help' },
+  ],
+}
+
+const COPY = {
+  it: { main: 'Principale', dashboard: 'Apri la dashboard', settings: 'Impostazioni account', login: 'Accedi', start: 'Inizia gratis', open: 'Apri menu', close: 'Chiudi menu', home: 'Nebrandia, torna alla home' },
+  en: { main: 'Main', dashboard: 'Open dashboard', settings: 'Account settings', login: 'Log in', start: 'Start free', open: 'Open menu', close: 'Close menu', home: 'Nebrandia, back to home' },
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { user, loading } = useAuth()
+  const { language } = useLanguage()
+  const links = LINKS[language]
+  const c = COPY[language]
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -43,9 +62,9 @@ export default function Navbar() {
         }`}
       >
         <div className="nb-container flex h-16 items-center justify-between gap-6">
-          <Logo />
+          <Logo label={c.home} />
 
-          <nav aria-label="Principale" className="hidden lg:flex items-center gap-8">
+          <nav aria-label={c.main} className="hidden lg:flex items-center gap-8">
             {links.map((l) => (
               <Link key={l.href} href={l.href} className="nb-link text-[0.95rem] text-ink/75 hover:text-ink">
                 {l.label}
@@ -54,18 +73,19 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle className="mr-1" />
             {loading ? (
               <div className="hidden md:block h-10 w-28 rounded-xl bg-line/60 animate-pulse" />
             ) : user ? (
               <>
                 <Link href="/dashboard" className="nb-btn nb-btn--ink h-10 hidden sm:inline-flex">
-                  Apri la dashboard
+                  {c.dashboard}
                   <ArrowRight size={16} className="nb-btn__icon" />
                 </Link>
                 <Link
                   href="/settings"
-                  aria-label="Impostazioni account"
-                  className="h-10 w-10 rounded-full overflow-hidden bg-wisteria text-ink grid place-items-center font-display font-bold ring-2 ring-transparent hover:ring-coral transition-all"
+                  aria-label={c.settings}
+                  className="h-10 w-10 rounded-full overflow-hidden bg-tide text-ink grid place-items-center font-display font-bold ring-2 ring-transparent hover:ring-flame transition-all"
                 >
                   {user.avatar ? (
                     <img src={user.avatar} alt="" className="h-full w-full object-cover" />
@@ -77,10 +97,10 @@ export default function Navbar() {
             ) : (
               <>
                 <Link href="/login" className="nb-link hidden md:inline-block mx-3 text-[0.95rem] text-ink/80 hover:text-ink">
-                  Accedi
+                  {c.login}
                 </Link>
                 <Link href="/register" className="nb-btn nb-btn--primary h-10 hidden sm:inline-flex">
-                  Inizia gratis
+                  {c.start}
                 </Link>
               </>
             )}
@@ -89,7 +109,7 @@ export default function Navbar() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? 'Chiudi menu' : 'Apri menu'}
+              aria-label={open ? c.close : c.open}
             >
               {open ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -119,7 +139,7 @@ export default function Navbar() {
                     <Link
                       href={l.href}
                       onClick={() => setOpen(false)}
-                      className="group flex items-center justify-between py-4 font-display text-3xl font-bold tracking-tight text-ink hover:text-coral transition-colors"
+                      className="group flex items-center justify-between py-4 font-display text-3xl font-bold tracking-tight text-ink hover:text-flame transition-colors"
                     >
                       {l.label}
                       <ArrowRight className="opacity-40 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
@@ -130,15 +150,15 @@ export default function Navbar() {
               <div className="mt-auto grid gap-3">
                 {user ? (
                   <Link href="/dashboard" onClick={() => setOpen(false)} className="nb-btn nb-btn--ink">
-                    Apri la dashboard
+                    {c.dashboard}
                   </Link>
                 ) : (
                   <>
                     <Link href="/register" onClick={() => setOpen(false)} className="nb-btn nb-btn--primary">
-                      Inizia gratis
+                      {c.start}
                     </Link>
                     <Link href="/login" onClick={() => setOpen(false)} className="nb-btn nb-btn--ghost">
-                      Accedi
+                      {c.login}
                     </Link>
                   </>
                 )}

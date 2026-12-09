@@ -1,21 +1,25 @@
 import Link from 'next/link'
+import Image from 'next/image'
+import { getLang } from '@/lib/i18n/server'
 
-export default function NotFound() {
+const COPY = {
+  it: { title: 'Pagina non trovata', body: 'La pagina che cerchi non esiste o è stata spostata.', cta: 'Torna alla home' },
+  en: { title: 'Page not found', body: 'The page you’re looking for doesn’t exist or has moved.', cta: 'Back to home' },
+}
+
+export default async function NotFound() {
+  const c = COPY[await getLang()]
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center px-4">
+    <div className="nb-page min-h-screen flex items-center justify-center px-4">
       <div className="text-center max-w-md">
-        <div className="text-8xl font-normal bg-coral bg-clip-text text-transparent mb-4">
-          404
+        <div className="relative mx-auto mb-6 h-28 w-28">
+          <Image src="/nebrandia-mark.webp" alt="" fill sizes="112px" className="object-contain rotate-[-18deg]" />
         </div>
-        <h1 className="text-2xl font-normal text-gray-900 mb-2">Pagina non trovata</h1>
-        <p className="text-gray-600 mb-8">
-          La pagina che stai cercando non esiste o è stata spostata.
-        </p>
-        <Link
-          href="/"
-          className="inline-flex items-center px-6 py-3 rounded-xl bg-coral text-white font-medium hover:opacity-90 transition-opacity"
-        >
-          Torna alla Home
+        <p className="font-display text-7xl font-bold tracking-tight text-flame">404</p>
+        <h1 className="nb-h3 mt-3">{c.title}</h1>
+        <p className="mt-3 text-slate">{c.body}</p>
+        <Link href="/" className="nb-btn nb-btn--primary mt-8">
+          {c.cta}
         </Link>
       </div>
     </div>

@@ -11,7 +11,7 @@ export default function AnalyzeLoading() {
         </div>
       </div>
 
-      <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 space-y-4">
+      <div className="bg-ink/[0.03] border border-ink/10 rounded-2xl p-6 space-y-4">
         <Skeleton className="h-10 w-full" />
         <div className="flex gap-3">
           <Skeleton className="h-10 w-32" />

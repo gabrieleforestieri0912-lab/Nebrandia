@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { aiChat } from '@/lib/ai'
+import { replyLanguageNote, requestLang } from '@/lib/i18n/request'
 
-const SYSTEM_PROMPT = `You are SocialScore AI, an expert social media analytics assistant specialized in helping creators grow their presence on Instagram, TikTok, and YouTube.
+const SYSTEM_PROMPT = `You are Nebrandia AI, an expert social media analytics assistant specialized in helping creators grow their presence on Instagram, TikTok, and YouTube.
 
-IMPORTANT: You MUST ALWAYS respond in Italian, regardless of the language of the user's message.
+IMPORTANT: Respond in the workspace language given at the end of this prompt.
 
 READ-ONLY RULES (mandatory):
 - You can ONLY give answers, analysis, and advice. You have NO access to the user's account data.
@@ -33,7 +34,7 @@ export async function POST(request: NextRequest) {
     ]
 
     try {
-      const result = await aiChat(SYSTEM_PROMPT, messages)
+      const result = await aiChat(SYSTEM_PROMPT + replyLanguageNote(requestLang(request)), messages)
       return NextResponse.json({ response: result.content, provider: result.provider, model: result.model })
     } catch (error: any) {
       console.error('Chat demo AI error:', error)

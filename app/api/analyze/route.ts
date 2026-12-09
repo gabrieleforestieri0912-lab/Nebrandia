@@ -6,6 +6,7 @@ import { getYouTubeStats } from "@/lib/social/youtube";
 import { getInstagramStats } from "@/lib/social/instagram";
 import { getTikTokStats } from "@/lib/social/tiktok";
 import { aiChatJson } from "@/lib/ai";
+import { replyLanguageNote, requestLang } from '@/lib/i18n/request'
 
 function buildUnavailableStats(platform: string, username: string) {
   const displayName = username || "Account social";
@@ -179,7 +180,7 @@ export async function POST(request: NextRequest) {
 
     let analysis = null;
     try {
-      const result = await aiChatJson(systemPrompt, [
+      const result = await aiChatJson(systemPrompt + replyLanguageNote(requestLang(request)), [
         { role: "user", content: JSON.stringify(stats) },
       ]);
       const jsonMatch = result.content.match(/\{[\s\S]*\}/);

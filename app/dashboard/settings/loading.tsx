@@ -12,7 +12,7 @@ export default function SettingsLoading() {
       </div>
 
       {[1, 2, 3].map((i) => (
-        <div key={i} className="bg-white/[0.03] border border-white/10 rounded-2xl p-6 space-y-5">
+        <div key={i} className="bg-ink/[0.03] border border-ink/10 rounded-2xl p-6 space-y-5">
           <div className="flex items-center justify-between">
             <Skeleton className="h-5 w-32" />
             <Skeleton className="h-8 w-20" />

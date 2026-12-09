@@ -3,25 +3,25 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Search, LayoutDashboard, BarChart3, Lightbulb, FileText, Link2, Sparkles, Settings, Command, Fingerprint, CalendarDays } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import { useLanguage } from '@/context/LanguageContext'
 
 interface Action {
   id: string
-  label: string
+  label: { it: string; en: string }
   icon: any
   href: string
-  category: string
 }
 
 const actions: Action[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, href: '/dashboard', category: 'Navigazione' },
-  { id: 'brand', label: 'Brand kit', icon: Fingerprint, href: '/dashboard/brand', category: 'Navigazione' },
-  { id: 'calendar', label: 'Calendario editoriale', icon: CalendarDays, href: '/dashboard/calendar', category: 'Navigazione' },
-  { id: 'analytics', label: 'Analytics', icon: BarChart3, href: '/dashboard/analytics', category: 'Navigazione' },
-  { id: 'strategy', label: 'Strategia', icon: Lightbulb, href: '/dashboard/strategy', category: 'Navigazione' },
-  { id: 'content', label: 'Content Generator', icon: FileText, href: '/dashboard/tools/content-generator', category: 'Navigazione' },
-  { id: 'connect', label: 'Connetti Piattaforme', icon: Link2, href: '/dashboard/connect', category: 'Navigazione' },
-  { id: 'analyze', label: 'Analizza Profilo', icon: Sparkles, href: '/dashboard/analyze', category: 'Navigazione' },
-  { id: 'settings', label: 'Impostazioni', icon: Settings, href: '/settings', category: 'Navigazione' },
+  { id: 'dashboard', label: { it: 'Dashboard', en: 'Dashboard' }, icon: LayoutDashboard, href: '/dashboard' },
+  { id: 'brand', label: { it: 'Brand kit', en: 'Brand kit' }, icon: Fingerprint, href: '/dashboard/brand' },
+  { id: 'calendar', label: { it: 'Calendario editoriale', en: 'Editorial calendar' }, icon: CalendarDays, href: '/dashboard/calendar' },
+  { id: 'analytics', label: { it: 'Analytics', en: 'Analytics' }, icon: BarChart3, href: '/dashboard/analytics' },
+  { id: 'strategy', label: { it: 'Strategia', en: 'Strategy' }, icon: Lightbulb, href: '/dashboard/strategy' },
+  { id: 'content', label: { it: 'Studio AI', en: 'AI studio' }, icon: FileText, href: '/dashboard/tools/content-generator' },
+  { id: 'connect', label: { it: 'Profili collegati', en: 'Connected profiles' }, icon: Link2, href: '/dashboard/connect' },
+  { id: 'analyze', label: { it: 'Analizza profilo', en: 'Profile analysis' }, icon: Sparkles, href: '/dashboard/analyze' },
+  { id: 'settings', label: { it: 'Impostazioni', en: 'Settings' }, icon: Settings, href: '/settings' },
 ]
 
 export default function CommandPalette() {
@@ -30,9 +30,11 @@ export default function CommandPalette() {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
+  const { language } = useLanguage()
+  const en = language === 'en'
 
   const filtered = query
-    ? actions.filter(a => a.label.toLowerCase().includes(query.toLowerCase()))
+    ? actions.filter(a => a.label[language].toLowerCase().includes(query.toLowerCase()))
     : actions
 
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
@@ -65,11 +67,11 @@ export default function CommandPalette() {
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh]" onClick={() => setOpen(false)}>
       <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" />
       <div
-        className="relative w-full max-w-lg bg-gray-900 border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+        className="relative w-full max-w-lg bg-paper border border-line rounded-2xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="group flex items-center gap-3 px-4 py-3 border-b border-white/10 bg-white/[0.02] transition-colors focus-within:bg-white/[0.05] focus-within:border-[#E4405F]/30">
-          <Search size={18} className="text-gray-400 transition-colors group-focus-within:text-[#E4405F]" />
+        <div className="group flex items-center gap-3 px-4 py-3 border-b border-ink/10 bg-ink/[0.02] transition-colors focus-within:bg-ink/[0.05] focus-within:border-flame/30">
+          <Search size={18} className="text-slate transition-colors group-focus-within:text-flame" />
           <input
             ref={inputRef}
             type="text"
@@ -83,16 +85,17 @@ export default function CommandPalette() {
                 setOpen(false)
               }
             }}
-            placeholder="Cosa vuoi fare?"
-            className="flex-1 bg-transparent text-white placeholder-gray-500 focus:outline-none text-lg caret-[#E4405F] selection:bg-[#E4405F]/30"
+            placeholder={en ? 'Where do you want to go?' : 'Dove vuoi andare?'}
+            aria-label={en ? 'Search' : 'Cerca'}
+            className="flex-1 bg-transparent text-ink placeholder-slate focus:outline-none text-lg caret-flame selection:bg-flame/30"
           />
-          <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-1 bg-white/5 rounded text-xs text-gray-400">
+          <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-1 bg-ink/5 rounded text-xs text-slate">
             <Command size={12} />K
           </kbd>
         </div>
         <div className="max-h-72 overflow-y-auto p-2">
           {filtered.length === 0 && (
-            <p className="text-center text-gray-500 py-8">Nessun risultato per &quot;{query}&quot;</p>
+            <p className="text-center text-slate py-8">{en ? `Nothing matches “${query}”` : `Nessun risultato per “${query}”`}</p>
           )}
           {filtered.map((action, index) => (
             <button
@@ -100,11 +103,11 @@ export default function CommandPalette() {
               onClick={() => { router.push(action.href); setOpen(false) }}
               onMouseEnter={() => setSelectedIndex(index)}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ${
-                index === selectedIndex ? 'bg-red-500/20 text-white' : 'text-gray-400 hover:text-white hover:bg-white/5'
+                index === selectedIndex ? 'bg-flame/10 text-ink' : 'text-slate hover:text-ink hover:bg-ink/5'
               }`}
             >
               <action.icon size={18} />
-              <span>{action.label}</span>
+              <span>{action.label[language]}</span>
             </button>
           ))}
         </div>

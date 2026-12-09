@@ -52,14 +52,14 @@ const Toast = ({ message, type = 'info', duration = 3000, onClose }: ToastProps)
               {icons[type]}
             </div>
             <div className="flex-1">
-              <p className="text-sm font-medium text-gray-900">{message}</p>
+              <p className="text-sm font-medium text-ink">{message}</p>
             </div>
             <button
               onClick={() => {
                 setIsVisible(false);
                 setTimeout(onClose, 300);
               }}
-              className="flex-shrink-0 text-gray-400 hover:text-gray-600 transition-colors"
+              className="flex-shrink-0 text-slate hover:text-slate transition-colors"
             >
               <X className="w-4 h-4" />
             </button>

@@ -49,18 +49,18 @@ export default function ChatInput({
           ))}
         </div>
       )}
-      <div className="flex items-center gap-1 bg-white rounded-2xl border border-gray-300 shadow-sm transition-all duration-200 relative">
+      <div className="flex items-center gap-1 bg-paper rounded-2xl border border-ink/20 shadow-sm transition-all duration-200 relative">
         <AnimatePresence>
           {attachedFile && (
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}
-              className="absolute -top-12 left-0 bg-white shadow-lg border border-gray-200 rounded-xl px-3.5 py-2 flex items-center gap-2.5 text-sm text-gray-700 z-10">
-              <Paperclip className="w-4 h-4 text-gray-400" />
+              className="absolute -top-12 left-0 bg-paper shadow-lg border border-line rounded-xl px-3.5 py-2 flex items-center gap-2.5 text-sm text-ink z-10">
+              <Paperclip className="w-4 h-4 text-slate" />
               <span className="truncate max-w-[160px]">{attachedFile.name}</span>
-              <button onClick={onRemoveFile} className="p-0.5 rounded-full hover:bg-gray-100 text-gray-400 hover:text-red-500 transition-colors"><X className="w-3.5 h-3.5" /></button>
+              <button onClick={onRemoveFile} className="p-0.5 rounded-full hover:bg-ink/5 text-slate hover:text-red-500 transition-colors"><X className="w-3.5 h-3.5" /></button>
             </motion.div>
           )}
         </AnimatePresence>
-        <button onClick={() => fileInputRef.current?.click()} className="p-3 text-gray-400 hover:text-[#E4405F] transition-colors flex-shrink-0">
+        <button onClick={() => fileInputRef.current?.click()} className="p-3 text-slate hover:text-flame transition-colors flex-shrink-0">
           <Paperclip className="w-5 h-5" />
         </button>
         <input type="file" ref={fileInputRef} onChange={onFileAttach} className="hidden" />
@@ -71,12 +71,12 @@ export default function ChatInput({
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onSend() } }}
           placeholder={placeholder}
           rows={1}
-          className="flex-1 bg-transparent text-gray-900 py-3.5 px-1 resize-none focus:outline-none focus:ring-0 max-h-[200px] placeholder:text-gray-400 leading-relaxed chat-input"
+          className="flex-1 bg-transparent text-ink py-3.5 px-1 resize-none focus:outline-none focus:ring-0 max-h-[200px] placeholder:text-slate leading-relaxed chat-input"
         />
         <motion.button
           whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
           onClick={() => { if (isLoading) onStop(); else onSend() }}
-          className={`m-1.5 p-2.5 rounded-xl flex items-center justify-center transition-all duration-200 flex-shrink-0 ${isLoading ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : 'bg-coral text-white hover:shadow-lg hover:shadow-[#E4405F]/20'}`}>
+          className={`m-1.5 p-2.5 rounded-xl flex items-center justify-center transition-all duration-200 flex-shrink-0 ${isLoading ? 'bg-ink/10 text-slate cursor-not-allowed' : 'bg-flame text-white hover:shadow-lg hover:shadow-flame/20'}`}>
           {isLoading ? <Square className="w-4 h-4 fill-current" /> : <Send className="w-4 h-4" />}
         </motion.button>
       </div>

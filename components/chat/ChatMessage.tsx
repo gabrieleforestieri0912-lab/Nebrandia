@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { User, ThumbsUp, ThumbsDown, Copy, ArrowUp } from 'lucide-react'
 import TypewriterText from '@/components/TypewriterText'
 import { renderMarkdown } from '@/lib/markdown'
+import { useTx } from '@/context/LanguageContext'
 
 interface ChatMessageData { role: 'user' | 'assistant'; content: string; isNew?: boolean; isError?: boolean; isDeleted?: boolean; liked?: boolean; disliked?: boolean }
 
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export default function ChatMessage({ message, index, userAvatar, stopTypewriter, onLike, onDislike, onCopy, onRetry }: Props) {
+  const tx = useTx()
   const [typewriterDone, setTypewriterDone] = useState(!message.isNew)
   return (
     <motion.div
@@ -28,15 +30,15 @@ export default function ChatMessage({ message, index, userAvatar, stopTypewriter
       transition={{ duration: 0.3 }}
       className={`flex gap-3 ${message.role === 'user' ? 'flex-row-reverse' : ''}`}
     >
-      <div className={`w-7 h-7 flex items-center justify-center flex-shrink-0 ${message.role === 'user' ? 'rounded-full bg-gray-200' : 'rounded-full bg-gray-100 overflow-hidden'}`}>
+      <div className={`w-7 h-7 flex items-center justify-center flex-shrink-0 ${message.role === 'user' ? 'rounded-full bg-ink/10' : 'rounded-full bg-ink/5 overflow-hidden'}`}>
         {message.role === 'user' ? (
-          userAvatar ? <img src={userAvatar} alt="" className="w-full h-full rounded-full object-cover" /> : <User className="w-3.5 h-3.5 text-gray-500" />
+          userAvatar ? <img src={userAvatar} alt="" className="w-full h-full rounded-full object-cover" /> : <User className="w-3.5 h-3.5 text-slate" />
         ) : (
-          <img src="/nebrandia.svg" alt="AI" className="w-full h-full object-contain p-0.5" />
+          <img src="/nebrandia-mark.webp" alt="AI" className="w-full h-full object-contain p-0.5" />
         )}
       </div>
       <div className={`flex-1 ${message.role === 'user' ? 'text-right' : ''}`}>
-        <div className={`inline-block max-w-[90%] p-3 rounded-2xl ${message.role === 'user' ? 'bg-gray-100 text-gray-900' : message.isError ? 'bg-red-50 text-red-600 border border-red-200' : 'bg-white border border-gray-200 text-gray-900'}`}>
+        <div className={`inline-block max-w-[90%] p-3 rounded-2xl ${message.role === 'user' ? 'bg-ink/5 text-ink' : message.isError ? 'bg-red-50 text-red-600 border border-red-200' : 'bg-paper border border-line text-ink'}`}>
           <div className="text-sm leading-relaxed msg-content">
             {message.role === 'assistant' && !typewriterDone ? (
               <TypewriterText text={message.content} speed={5} stop={stopTypewriter} onComplete={() => setTypewriterDone(true)} />
@@ -47,17 +49,17 @@ export default function ChatMessage({ message, index, userAvatar, stopTypewriter
         </div>
         {message.role === 'assistant' && !message.isDeleted && !message.isError && (
           <div className="flex justify-end gap-1 mt-2">
-            <button onClick={() => onLike(index)} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors" title="Mi piace">
-              <ThumbsUp className={`w-3.5 h-3.5 ${message.liked ? 'text-green-500 fill-green-500' : 'text-gray-400'}`} />
+            <button onClick={() => onLike(index)} className="p-1.5 rounded-lg hover:bg-ink/5 transition-colors" title={tx({ it: "Mi piace", en: "Like" })}>
+              <ThumbsUp className={`w-3.5 h-3.5 ${message.liked ? 'text-green-500 fill-green-500' : 'text-slate'}`} />
             </button>
-            <button onClick={() => onDislike(index)} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors" title="Non mi piace">
-              <ThumbsDown className={`w-3.5 h-3.5 ${message.disliked ? 'text-red-500 fill-red-500' : 'text-gray-400'}`} />
+            <button onClick={() => onDislike(index)} className="p-1.5 rounded-lg hover:bg-ink/5 transition-colors" title={tx({ it: "Non mi piace", en: "Dislike" })}>
+              <ThumbsDown className={`w-3.5 h-3.5 ${message.disliked ? 'text-red-500 fill-red-500' : 'text-slate'}`} />
             </button>
-            <button onClick={() => onCopy(message.content)} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors" title="Copia">
-              <Copy className="w-3.5 h-3.5 text-gray-400" />
+            <button onClick={() => onCopy(message.content)} className="p-1.5 rounded-lg hover:bg-ink/5 transition-colors" title="Copia">
+              <Copy className="w-3.5 h-3.5 text-slate" />
             </button>
-            <button onClick={() => onRetry(message.content)} className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors" title="Riprova">
-              <ArrowUp className="w-3.5 h-3.5 text-gray-400" />
+            <button onClick={() => onRetry(message.content)} className="p-1.5 rounded-lg hover:bg-ink/5 transition-colors" title="Riprova">
+              <ArrowUp className="w-3.5 h-3.5 text-slate" />
             </button>
           </div>
         )}

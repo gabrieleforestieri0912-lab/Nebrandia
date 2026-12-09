@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken'
 import User from '@/models/User'
 import { checkDailyQueryLimit } from '@/lib/plan'
 import { aiChatJson } from '@/lib/ai'
+import { replyLanguageNote, requestLang } from '@/lib/i18n/request'
 
 function generateFallbackContent(platforms: string[]) {
   const days = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica']
@@ -168,7 +169,7 @@ Rispondi ESCLUSIVAMENTE in JSON valido con questa struttura:
 }`
 
         try {
-          const result = await aiChatJson(systemPrompt, [{ role: 'user', content: 'Genera il calendario editoriale.' }])
+          const result = await aiChatJson(systemPrompt + replyLanguageNote(requestLang(request)), [{ role: 'user', content: 'Genera il calendario editoriale.' }])
           const content = result.content
           const jsonMatch = content.match(/\{[\s\S]*\}/)
           if (jsonMatch) {

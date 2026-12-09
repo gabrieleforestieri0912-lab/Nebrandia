@@ -4,6 +4,33 @@ Tutte le modifiche rilevanti a Nebrandia (ex Nexyflow). Il formato segue [Keep a
 
 La versione pubblica e sintetica di questo file è la pagina `/changelog` (dati in `lib/changelog-data.ts`): quando aggiungi una versione, aggiorna entrambi.
 
+## [0.4.0] - 2026-12-09
+
+Tema scuro, versione inglese e ritorno al logo arancione-ciano.
+
+### Aggiunto
+
+- **Tema chiaro e scuro** in tutto il sito e nello spazio di lavoro. Interruttore sole/luna nella navbar della landing e nell'intestazione della dashboard; nelle Impostazioni si sceglie tra Chiaro, Scuro e "Come il dispositivo". La scelta è salvata in `localStorage` (`nb_theme`) e applicata prima del primo paint da uno script inline, così la pagina non lampeggia (`lib/theme.ts`, `components/ThemeToggle.tsx`).
+- **Inglese** accanto all'italiano. Alla prima visita `proxy.ts` sceglie la lingua dal paese (`x-vercel-ip-country`: Italia, San Marino e Città del Vaticano → italiano) o, in mancanza, da `Accept-Language`, e la salva nel cookie `nb_lang`. Il sito pubblico non ha un selettore: la lingua si cambia solo nelle Impostazioni dello spazio di lavoro.
+- **Le risposte dell'AI** (chat, strategia, piano editoriale, analisi profilo, studio AI) seguono la lingua dello spazio di lavoro (`lib/i18n/request.ts`).
+- Sezioni **Lingua** e **Aspetto** nelle Impostazioni, che ora stanno dentro lo spazio di lavoro con sidebar e intestazione (`components/WorkspaceShell.tsx`, `app/settings/layout.tsx`).
+- Hook `useTx()` in `context/LanguageContext.tsx` per i testi bilingue nei componenti client; `getLang()` (`lib/i18n/server.ts`) per i componenti server.
+
+### Modificato
+
+- **Logo**: torna il marchio arancione-ciano di sempre (`public/nebrandia-mark.png` e `.webp`, favicon `app/icon.png`, `app/apple-icon.png`).
+- **Palette** ricavata dal logo: fiamma `#FF5A1F` per le azioni, marea `#0FA9C6` come secondo colore, cobalto `#1663C7` per i dati, inchiostro `#0C1626` e nebbia `#F5F7FA` per testo e fondi. I token `coral` e `wisteria` sono diventati `flame` e `tide`.
+- **Chi ha già fatto l'accesso** viene portato direttamente alla dashboard se apre la landing, il login o la registrazione.
+- Lo spazio di lavoro usa i token del tema (`ink`, `paper`, `mist`, `line`, `slate`) al posto dei colori fissi, quindi funziona in entrambi i temi; la sidebar non è più sempre scura.
+- Ricerca nell'intestazione della dashboard: solo icona sotto i 640px, così il titolo della pagina resta leggibile.
+- Il calendario mostra mesi, giorni, formati e stati nella lingua dell'utente; le bio del brand kit e la frase di posizionamento vengono generate in italiano o in inglese.
+- La chat AI si presenta come "Nebrandia AI" (era rimasto il nome di un vecchio progetto) e "Torna alla dashboard" sostituisce il link alla home.
+- FAQ: tolte due affermazioni non vere (crittografia end-to-end, AI che usa solo dati pubblici).
+
+### Rimosso
+
+- Il logo vettoriale `public/nebrandia.svg` introdotto nella 0.3.0.
+
 ## [0.3.0] - 2026-12-08
 
 Rebrand da **Nexyflow** a **Nebrandia** e riposizionamento da "analisi social con AI" a "piattaforma per il personal brand e i contenuti".
@@ -17,7 +44,7 @@ Rebrand da **Nexyflow** a **Nebrandia** e riposizionamento da "analisi social co
 - **Banner cookie** (`components/CookieConsent.tsx`) con scelta "Solo necessari" / "Accetta" e pulsante "Preferenze cookie" nel footer e nella cookie policy. Google Analytics viene caricato solo dopo il consenso (`lib/consent.ts`, `components/GAProvider.tsx`).
 - Pagine funzionalità `/features/brand-kit` e `/features/calendario-editoriale`.
 - `app/manifest.ts` (web app manifest) e `lib/site.ts` con nome, URL, email, tagline e colori del brand in un solo posto.
-- Nuovo logo vettoriale `public/nebrandia.svg` e componente `components/brand/Logo.tsx` (`Logo`, `BrandMark`).
+- Nuovo logo vettoriale `public/nebrandia.svg` (sostituito nella 0.4.0) e componente `components/brand/Logo.tsx` (`Logo`, `BrandMark`).
 - FAQ e centro assistenza: domande su brand kit, calendario e differenze rispetto agli strumenti di programmazione.
 
 ### Modificato

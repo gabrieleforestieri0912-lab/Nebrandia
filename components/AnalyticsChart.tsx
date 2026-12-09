@@ -1,6 +1,8 @@
 'use client'
 
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
+import { useLanguage } from '@/context/LanguageContext'
+import { dayLabel } from '@/lib/i18n/days'
 
 interface ChartDataPoint {
   name: string
@@ -14,12 +16,14 @@ interface AnalyticsChartProps {
 }
 
 const modeConfig = {
-  followers: { color: '#E4405F', label: 'Follower' },
-  views: { color: '#8b5cf6', label: 'Visualizzazioni' },
+  followers: { color: '#FF5A1F', label: { it: 'Follower', en: 'Followers' } },
+  views: { color: '#0FA9C6', label: { it: 'Visualizzazioni', en: 'Views' } },
 }
 
 export default function AnalyticsChart({ data, mode }: AnalyticsChartProps) {
-  const { color, label } = modeConfig[mode]
+  const { language } = useLanguage()
+  const { color } = modeConfig[mode]
+  const label = modeConfig[mode].label[language]
 
   return (
     <ResponsiveContainer width="100%" height="100%">
@@ -30,27 +34,27 @@ export default function AnalyticsChart({ data, mode }: AnalyticsChartProps) {
             <stop offset="95%" stopColor={color} stopOpacity={0} />
           </linearGradient>
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+        <CartesianGrid strokeDasharray="3 3" stroke="var(--nb-line)" />
         <XAxis
-          dataKey="name"
+          dataKey="name" tickFormatter={(n: string) => dayLabel(n, language)}
           stroke="transparent"
-          tick={{ fill: 'rgba(156,163,175,0.7)', fontSize: 11 }}
+          tick={{ fill: 'var(--nb-slate)', fontSize: 11 }}
           axisLine={false}
           tickLine={false}
         />
         <YAxis
           stroke="transparent"
-          tick={{ fill: 'rgba(156,163,175,0.7)', fontSize: 11 }}
+          tick={{ fill: 'var(--nb-slate)', fontSize: 11 }}
           axisLine={false}
           tickLine={false}
           tickFormatter={(value) => value >= 1000 ? `${(value / 1000).toFixed(0)}k` : value}
         />
         <Tooltip
           contentStyle={{
-            backgroundColor: 'rgba(9,9,15,0.96)',
+            backgroundColor: 'var(--nb-paper)',
             border: `1px solid ${color}40`,
             borderRadius: '12px',
-            color: '#fff',
+            color: 'var(--nb-ink)',
             fontSize: '12px',
             padding: '10px 14px',
           }}
@@ -58,7 +62,7 @@ export default function AnalyticsChart({ data, mode }: AnalyticsChartProps) {
             value >= 1000 ? `${(value / 1000).toFixed(1)}k` : value,
             label,
           ]}
-          labelStyle={{ color: 'rgba(156,163,175,0.8)', marginBottom: '4px', fontSize: '11px' }}
+          labelStyle={{ color: 'var(--nb-slate)', marginBottom: '4px', fontSize: '11px' }}
           cursor={{ stroke: `${color}30`, strokeWidth: 1 }}
         />
         <Area
@@ -69,7 +73,7 @@ export default function AnalyticsChart({ data, mode }: AnalyticsChartProps) {
           fillOpacity={1}
           fill="url(#chartGrad)"
           dot={false}
-          activeDot={{ r: 4, fill: color, strokeWidth: 2, stroke: '#09090f' }}
+          activeDot={{ r: 4, fill: color, strokeWidth: 2, stroke: 'var(--nb-paper)' }}
         />
       </AreaChart>
     </ResponsiveContainer>

@@ -1,10 +1,12 @@
 'use client'
 
-import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react'
+import { createContext, useContext, useState, ReactNode, useCallback } from 'react'
+import { useRouter } from 'next/navigation'
 import itTranslations from '@/lib/i18n/it.json'
 import enTranslations from '@/lib/i18n/en.json'
+import { persistLangCookie, type Lang } from '@/lib/i18n/config'
 
-type Language = 'it' | 'en'
+type Language = Lang
 
 interface LanguageContextType {
   language: Language
@@ -14,58 +16,53 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const translations: Record<Language, Record<string, any>> = {
   it: itTranslations,
   en: enTranslations,
 }
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('it')
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function lookup(dict: Record<string, any>, keys: string[]): unknown {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let value: any = dict
+  for (const k of keys) value = value?.[k]
+  return value
+}
 
-  useEffect(() => {
-    const stored = localStorage.getItem('language') as Language | null
-    if (stored && ['it', 'en'].includes(stored)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setLanguageState(stored)
-    }
-  }, [])
+export function LanguageProvider({ children, initialLanguage }: { children: ReactNode; initialLanguage: Language }) {
+  const router = useRouter()
+  const [language, setLanguageState] = useState<Language>(initialLanguage)
 
-  const setLanguage = useCallback((lang: Language) => {
-    setLanguageState(lang)
-    localStorage.setItem('language', lang)
-  }, [])
-
-  const t = useCallback((key: string, params?: Record<string, string | number>): string => {
-    const keys = key.split('.')
-    let value: any = translations[language]
-
-    for (const k of keys) {
-      value = value?.[k]
-    }
-
-    if (typeof value !== 'string') {
-      const fallback: any = translations['it']
-      let fallbackValue: any = fallback
-      for (const k of keys) {
-        fallbackValue = fallbackValue?.[k]
-      }
-      value = typeof fallbackValue === 'string' ? fallbackValue : key
-    }
-
-    if (params) {
-      value = value.replace(/\{(\w+)\}/g, (_: string, param: string) => {
-        return params[param]?.toString() || `{${param}}`
-      })
-    }
-
-    return value
-  }, [language])
-
-  return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
-      {children}
-    </LanguageContext.Provider>
+  /** Cambio esplicito dal workspace: salva il cookie e ridisegna anche i Server Components. */
+  const setLanguage = useCallback(
+    (lang: Language) => {
+      setLanguageState(lang)
+      persistLangCookie(lang)
+      document.documentElement.lang = lang
+      router.refresh()
+    },
+    [router]
   )
+
+  const t = useCallback(
+    (key: string, params?: Record<string, string | number>): string => {
+      const keys = key.split('.')
+      let value = lookup(translations[language], keys)
+      if (typeof value !== 'string') {
+        const fallback = lookup(translations.it, keys)
+        value = typeof fallback === 'string' ? fallback : key
+      }
+      let out = value as string
+      if (params) {
+        out = out.replace(/\{(\w+)\}/g, (_: string, param: string) => params[param]?.toString() || `{${param}}`)
+      }
+      return out
+    },
+    [language]
+  )
+
+  return <LanguageContext.Provider value={{ language, setLanguage, t }}>{children}</LanguageContext.Provider>
 }
 
 export function useLanguage() {
@@ -74,4 +71,10 @@ export function useLanguage() {
     throw new Error('useLanguage must be used within a LanguageProvider')
   }
   return context
+}
+
+/** Sceglie il testo nella lingua attiva: `const tx = useTx(); tx({ it: '…', en: '…' })`. */
+export function useTx() {
+  const { language } = useLanguage()
+  return useCallback(<T,>(variants: { it: T; en: T }): T => variants[language], [language])
 }

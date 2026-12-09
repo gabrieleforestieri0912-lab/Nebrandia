@@ -17,7 +17,7 @@ Nebrandia/
 │   │   ├── analytics/          Analytics generali e per piattaforma
 │   │   ├── strategy/ connect/ analyze/ auto-content/ tools/content-generator/
 │   ├── chat/                   Chat AI a schermo intero
-│   ├── settings/               Impostazioni account
+│   ├── settings/               Impostazioni account (lingua, tema, password) dentro lo spazio di lavoro
 │   ├── api/                    Route handler (auth, analytics, AI, Stripe, cron, contatti)
 │   ├── layout.tsx              Font, metadata, JSON-LD, provider, banner cookie
 │   ├── globals.css             Token di design e classi nb-*
@@ -31,7 +31,9 @@ Nebrandia/
 │   └── chat/                   Componenti della chat
 ├── context/                    AuthContext, LanguageContext, ToastContext
 ├── lib/
-│   ├── site.ts                 Nome, URL, email, tagline e colori: unica fonte di verità
+│   ├── site.ts                 Nome, URL, email, tagline (IT/EN) e colori: unica fonte di verità
+│   ├── theme.ts                Tema chiaro/scuro (script anti-flash, applyTheme)
+│   ├── i18n/                   config.ts (lingue, rilevamento), server.ts (getLang), request.ts (lingua nelle API), days.ts, it.json, en.json
 │   ├── brand-store.ts          Tipi e persistenza di brand kit e calendario
 │   ├── consent.ts              Lettura e scrittura del consenso cookie
 │   ├── changelog-data.ts       Dati della pagina /changelog
@@ -40,9 +42,23 @@ Nebrandia/
 │   ├── social/                 Integrazioni YouTube, Instagram, TikTok
 │   └── supabase.ts supabase-client.ts
 ├── models/                     Query Supabase (User, Notification, SocialMetrics, SocialPost)
-├── public/                     nebrandia.svg, icone social
+├── public/                     nebrandia-mark.png/.webp (logo), icone social
+├── proxy.ts                    Lingua alla prima visita e redirect degli utenti già loggati
 └── docs/                       Questa documentazione
 ```
+
+## Lingua e tema
+
+**Lingua.** Italiano e inglese.
+
+1. Alla prima richiesta `proxy.ts` sceglie la lingua: paese da `x-vercel-ip-country` (IT, SM, VA → italiano), altrimenti `Accept-Language`, altrimenti inglese. La salva nel cookie `nb_lang` (un anno) e segna `nb_lang_src=geo`.
+2. I componenti server leggono la lingua con `getLang()` (`lib/i18n/server.ts`); i client con `useLanguage()` o `useTx()` (`context/LanguageContext.tsx`). I testi sono scritti accanto al componente come `{ it: …, en: … }`; le chiavi più vecchie restano in `lib/i18n/it.json` e `en.json` e si leggono con `t('chiave')`.
+3. Il sito pubblico non ha un selettore di lingua. L'utente la cambia nelle Impostazioni: `setLanguage` riscrive il cookie (`nb_lang_src=user`) e chiama `router.refresh()`.
+4. Le route AI aggiungono al prompt di sistema `replyLanguageNote(requestLang(request))`, così le risposte arrivano nella lingua dello spazio di lavoro.
+
+**Tema.** `data-theme` su `<html>`, impostato da `THEME_SCRIPT` prima del paint in base a `localStorage.nb_theme` o alla preferenza del sistema. Il variant Tailwind `dark:` è legato a `[data-theme="dark"]`.
+
+**Spazio di lavoro.** Chi ha il cookie `token` e apre `/`, `/login` o `/register` viene reindirizzato a `/dashboard` da `proxy.ts`. Dashboard e Impostazioni condividono `components/WorkspaceShell.tsx` (sidebar, intestazione con ricerca, tema e notifiche, navigazione mobile).
 
 ## Autenticazione
 
@@ -62,6 +78,8 @@ Nebrandia/
 | **Calendario editoriale** | `localStorage`, chiave `nb_calendar_<userId>` | `lib/brand-store.ts` |
 | Storico chat AI | `localStorage`, chiave `nebrandia_chats` | Migrazione automatica da `nexyflow_chats` |
 | Consenso cookie | `localStorage`, chiave `nb_cookie_consent` | `lib/consent.ts` |
+| Lingua | Cookie `nb_lang`, `nb_lang_src` | `proxy.ts`, `lib/i18n/config.ts` |
+| Tema | `localStorage`, chiave `nb_theme` (assente = come il sistema) | `lib/theme.ts` |
 
 ### Portare brand kit e calendario su Supabase
 

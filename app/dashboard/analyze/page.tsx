@@ -5,6 +5,7 @@ import { Search, Lightbulb, Loader2 } from "lucide-react";
 import { YoutubeIcon, TiktokIcon, InstagramIcon } from "@/lib/icons";
 import AnalyticsChart from "@/components/AnalyticsChart";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import { useTx } from '@/context/LanguageContext'
 
 type Platform = "instagram" | "tiktok" | "youtube";
 
@@ -32,6 +33,7 @@ interface AnalysisData {
 }
 
 export default function AnalyzePage() {
+  const tx = useTx()
   const [platform, setPlatform] = useState<Platform>("instagram");
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
@@ -51,15 +53,15 @@ export default function AnalyzePage() {
       label: "Instagram",
       icon: InstagramIcon,
       color: "from-pink-500 to-purple-500",
-      placeholder: "Inserisci username Instagram...",
-      gradient: "from-[#B9AEF2] via-[#E4405F] to-[#C42A4A]",
+      placeholder: tx({ it: "Inserisci username Instagram...", en: "Instagram username…" }),
+      gradient: "from-[#F58529] via-[#DD2A7B] to-[#8134AF]",
     },
     {
       id: "tiktok",
       label: "TikTok",
       icon: TiktokIcon,
       color: "from-zinc-900 to-black",
-      placeholder: "Inserisci username TikTok...",
+      placeholder: tx({ it: "Inserisci username TikTok...", en: "TikTok username…" }),
       gradient: "from-zinc-900 to-black",
     },
     {
@@ -67,7 +69,7 @@ export default function AnalyzePage() {
       label: "YouTube",
       icon: YoutubeIcon,
       color: "from-red-600 to-red-800",
-      placeholder: "Inserisci handle YouTube (es. @nomecanale)...",
+      placeholder: tx({ it: "Inserisci handle YouTube (es. @nomecanale)...", en: "YouTube handle (e.g. @channelname)…" }),
       gradient: "from-[#FF0000] to-[#c4302b]",
     },
   ];
@@ -103,7 +105,7 @@ export default function AnalyzePage() {
       if (!res.ok) throw new Error(json.error);
       setData(json);
     } catch (err: any) {
-      setError(err.message || "Errore durante l'analisi");
+      setError(err.message || tx({ it: "Errore durante l'analisi", en: "Couldn’t analyse this profile. Try again." }));
     } finally {
       setLoading(false);
     }
@@ -121,18 +123,17 @@ export default function AnalyzePage() {
     <ProtectedRoute>
       <div className="space-y-8">
         <div>
-          <h1 className="text-3xl font-normal text-white tracking-tight">
-            Analisi Profilo
+          <h1 className="text-3xl font-normal text-ink tracking-tight">
+            {tx({ it: "Analisi Profilo", en: "Profile analysis" })}
           </h1>
-          <p className="text-gray-400 mt-1">
-            Inserisci qualsiasi account social pubblico per generare report di
-            performance immediati
+          <p className="text-slate mt-1">
+            {tx({ it: 'Inserisci un qualsiasi profilo pubblico e ricevi subito un report sulle sue performance.', en: 'Enter any public profile and get a performance report straight away.' })}
           </p>
         </div>
 
         {/* Input Card */}
-        <div className="bg-white/[0.04] backdrop-blur-[12px] transition-all duration-200 hover:bg-white/[0.07] hover:border-white/[0.14] hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 border border-white/[0.08] rounded-2xl p-6 relative overflow-hidden">
-          <div className="absolute -right-24 -top-24 w-48 h-48 bg-[#E4405F]/5 blur-[60px] rounded-full pointer-events-none" />
+        <div className="bg-ink/[0.04] backdrop-blur-[12px] transition-all duration-200 hover:bg-ink/[0.07] hover:border-ink/[0.14] hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 border border-ink/[0.08] rounded-2xl p-6 relative overflow-hidden">
+          <div className="absolute -right-24 -top-24 w-48 h-48 bg-flame/5 blur-[60px] rounded-full pointer-events-none" />
           <div className="flex gap-2 mb-6 overflow-x-auto pb-1 scrollbar-thin">
             {platforms.map((p) => (
               <button
@@ -144,7 +145,7 @@ export default function AnalyzePage() {
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-normal uppercase tracking-wider transition-all shrink-0 border ${
                   platform === p.id
                     ? `bg-gradient-to-r ${p.gradient} text-white border-transparent shadow-lg shadow-black/20`
-                    : "bg-white/5 text-gray-400 border-white/5 hover:bg-white/10 hover:text-white"
+                    : "bg-ink/5 text-slate border-ink/5 hover:bg-ink/10 hover:text-ink"
                 }`}
               >
                 <p.icon className="w-4 h-4" />
@@ -162,19 +163,19 @@ export default function AnalyzePage() {
               placeholder={
                 platforms.find((p) => p.id === platform)?.placeholder
               }
-              className="flex-1 px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all text-sm"
+              className="flex-1 px-4 py-3.5 rounded-xl bg-ink/5 border border-ink/10 text-ink placeholder-slate focus:border-flame focus:ring-2 focus:ring-flame/20 outline-none transition-all text-sm"
             />
             <button
               onClick={handleAnalyze}
               disabled={loading || !url.trim()}
-              className="px-6 py-3.5 rounded-xl bg-coral text-white font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg shadow-red-500/10"
+              className="px-6 py-3.5 rounded-xl bg-flame text-white font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg shadow-red-500/10"
             >
               {loading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
                 <Search className="w-4 h-4" />
               )}
-              {loading ? "Analisi in corso..." : "Analizza Ora"}
+              {loading ? tx({ it: "Analisi in corso...", en: "Analysing…" }) : tx({ it: "Analizza Ora", en: "Analyse" })}
             </button>
           </div>
         </div>
@@ -190,25 +191,24 @@ export default function AnalyzePage() {
           <div className="space-y-8 animate-fade-in">
             {!hasLiveData && (
               <div className="bg-amber-500/10 border border-amber-500/20 text-amber-300 px-4 py-3.5 rounded-xl text-sm font-medium">
-                Non siamo riusciti a recuperare dati live per questo account.
-                Verifica l’username o riprova più tardi.
+                {tx({ it: 'Non abbiamo trovato dati aggiornati per questo profilo. Controlla l’username o riprova più tardi.', en: 'We couldn’t find live data for this profile. Check the username or try again later.' })}
               </div>
             )}
 
             {/* Profile Summary Card */}
-            <div className="bg-white/[0.04] backdrop-blur-[12px] transition-all duration-200 hover:bg-white/[0.07] hover:border-white/[0.14] hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 border border-white/[0.08] rounded-2xl p-6 shadow-xl relative overflow-hidden">
-              <div className="absolute -right-32 -top-32 w-64 h-64 bg-[#E4405F]/5 blur-[70px] rounded-full pointer-events-none" />
+            <div className="bg-ink/[0.04] backdrop-blur-[12px] transition-all duration-200 hover:bg-ink/[0.07] hover:border-ink/[0.14] hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 border border-ink/[0.08] rounded-2xl p-6 shadow-xl relative overflow-hidden">
+              <div className="absolute -right-32 -top-32 w-64 h-64 bg-flame/5 blur-[70px] rounded-full pointer-events-none" />
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 rounded-2xl bg-coral flex items-center justify-center text-white text-xl font-normal shadow-lg shadow-black/20">
+                <div className="w-16 h-16 rounded-2xl bg-flame flex items-center justify-center text-white text-xl font-normal shadow-lg shadow-black/20">
                   {data.profile.displayName?.charAt(0)?.toUpperCase() || "?"}
                 </div>
                 <div>
-                  <h2 className="text-xl font-normal text-white tracking-tight">
+                  <h2 className="text-xl font-normal text-ink tracking-tight">
                     {data.profile.displayName}
                   </h2>
-                  <p className="text-sm text-gray-400 font-medium">
+                  <p className="text-sm text-slate font-medium">
                     @{data.username} •{" "}
-                    <span className="text-gray-500">{data.platformLabel}</span>
+                    <span className="text-slate">{data.platformLabel}</span>
                   </p>
                 </div>
               </div>
@@ -216,32 +216,32 @@ export default function AnalyzePage() {
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                 {[
                   {
-                    label: "Follower / Iscritti",
+                    label: tx({ it: "Follower / Iscritti", en: "Followers / subscribers" }),
                     value: data.profile.followers?.toLocaleString() || "0",
                   },
                   {
-                    label: "Visualizzazioni",
+                    label: tx({ it: "Visualizzazioni", en: "Views" }),
                     value: data.profile.views?.toLocaleString() || "0",
                   },
                   {
-                    label: "Engagement Rate",
+                    label: tx({ it: "Engagement Rate", en: "Engagement rate" }),
                     value: `${data.profile.engagement || 0}%`,
                     highlight: true,
                   },
                   {
-                    label: "Contenuti",
+                    label: tx({ it: "Contenuti", en: "Posts" }),
                     value: data.profile.videos?.toLocaleString() || "0",
                   },
                 ].map((s) => (
                   <div
                     key={s.label}
-                    className="p-4 rounded-xl bg-white/1 border border-white/[0.08] hover:border-white/10 transition-all duration-200"
+                    className="p-4 rounded-xl bg-ink/1 border border-ink/[0.08] hover:border-ink/10 transition-all duration-200"
                   >
-                    <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">
+                    <p className="text-xs text-slate font-medium uppercase tracking-wider">
                       {s.label}
                     </p>
                     <p
-                      className={`text-xl font-normal mt-1 tracking-tight ${s.highlight ? "text-green-400" : "text-white"}`}
+                      className={`text-xl font-normal mt-1 tracking-tight ${s.highlight ? "text-green-400" : "text-ink"}`}
                     >
                       {s.value}
                     </p>
@@ -251,7 +251,7 @@ export default function AnalyzePage() {
 
               {/* History chart */}
               <div>
-                <h3 className="text-sm font-normal text-gray-400 uppercase tracking-wider mb-4">
+                <h3 className="text-sm font-normal text-slate uppercase tracking-wider mb-4">
                   Grafico di Crescita (Stima Settimanale)
                 </h3>
                 <div className="h-60 w-full">
@@ -261,20 +261,20 @@ export default function AnalyzePage() {
             </div>
 
             {/* Tips */}
-            <div className="bg-white/[0.04] backdrop-blur-[12px] transition-all duration-200 hover:bg-white/[0.07] hover:border-white/[0.14] hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 border border-white/[0.08] rounded-2xl p-6">
-                <h2 className="text-lg font-normal text-white mb-4">
-                  Suggerimenti AI Consigliati
+            <div className="bg-ink/[0.04] backdrop-blur-[12px] transition-all duration-200 hover:bg-ink/[0.07] hover:border-ink/[0.14] hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 border border-ink/[0.08] rounded-2xl p-6">
+                <h2 className="text-lg font-normal text-ink mb-4">
+                  {tx({ it: "Suggerimenti AI Consigliati", en: "AI suggestions" })}
                 </h2>
                 <ul className="space-y-3.5">
                   {data.analysis.tips.map((tip, i) => (
                     <li
                       key={i}
-                      className="flex items-start gap-3 bg-white/1 hover:bg-white/2 border border-white/[0.08] rounded-xl p-3.5 transition-colors"
+                      className="flex items-start gap-3 bg-ink/1 hover:bg-ink/2 border border-ink/[0.08] rounded-xl p-3.5 transition-colors"
                     >
-                      <div className="p-1 bg-[#E4405F]/10 border border-[#E4405F]/15 rounded-lg shrink-0">
-                        <Lightbulb className="w-4 h-4 text-[#E4405F]" />
+                      <div className="p-1 bg-flame/10 border border-flame/15 rounded-lg shrink-0">
+                        <Lightbulb className="w-4 h-4 text-flame" />
                       </div>
-                      <span className="text-sm text-gray-300 leading-relaxed">
+                      <span className="text-sm text-ink/75 leading-relaxed">
                         {tip}
                       </span>
                     </li>
@@ -283,12 +283,12 @@ export default function AnalyzePage() {
               </div>
 
             {/* Detailed text analysis */}
-            <div className="bg-white/[0.04] backdrop-blur-[12px] transition-all duration-200 hover:bg-white/[0.07] hover:border-white/[0.14] hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 border border-white/[0.08] rounded-2xl p-6 relative overflow-hidden">
-              <div className="absolute -left-16 -bottom-16 w-36 h-36 bg-[#E4405F]/5 blur-2xl rounded-full pointer-events-none" />
-              <h2 className="text-lg font-normal text-white mb-3 relative z-10">
-                Analisi Strategica Dettagliata
+            <div className="bg-ink/[0.04] backdrop-blur-[12px] transition-all duration-200 hover:bg-ink/[0.07] hover:border-ink/[0.14] hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 border border-ink/[0.08] rounded-2xl p-6 relative overflow-hidden">
+              <div className="absolute -left-16 -bottom-16 w-36 h-36 bg-flame/5 blur-2xl rounded-full pointer-events-none" />
+              <h2 className="text-lg font-normal text-ink mb-3 relative z-10">
+                {tx({ it: "Analisi Strategica Dettagliata", en: "Detailed analysis" })}
               </h2>
-              <p className="text-gray-300 text-sm leading-relaxed relative z-10">
+              <p className="text-ink/75 text-sm leading-relaxed relative z-10">
                 {data.analysis.analysis}
               </p>
             </div>

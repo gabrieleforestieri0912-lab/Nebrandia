@@ -3,11 +3,12 @@ import jwt from 'jsonwebtoken'
 import User from '@/models/User'
 import { checkDailyQueryLimit } from '@/lib/plan'
 import { aiChat } from '@/lib/ai'
+import { replyLanguageNote, requestLang } from '@/lib/i18n/request'
 import { buildUserContext } from '@/lib/user-context'
 
-const SYSTEM_PROMPT = `You are SocialScore AI, an expert social media analytics assistant specialized in helping creators grow their presence on Instagram, TikTok, and YouTube.
+const SYSTEM_PROMPT = `You are Nebrandia AI, an expert social media analytics assistant specialized in helping creators grow their presence on Instagram, TikTok, and YouTube.
 
-IMPORTANT: You MUST ALWAYS respond in Italian, regardless of the language of the user's message.
+IMPORTANT: Respond in the workspace language given at the end of this prompt.
 
 READ-ONLY RULES (mandatory):
 - You can ONLY read the user's data provided in the USER CONTEXT below and give answers, analysis, and advice based on it.
@@ -76,7 +77,7 @@ export async function POST(request: NextRequest) {
       { role: 'user', content: message }
     ]
 
-    const result = await aiChat(`${SYSTEM_PROMPT}\n\n${await buildUserContext(user)}`, messages, { model })
+    const result = await aiChat(`${SYSTEM_PROMPT}\n\n${await buildUserContext(user)}${replyLanguageNote(requestLang(request))}`, messages, { model })
 
     return NextResponse.json({ response: result.content, provider: result.provider, model: result.model })
   } catch (error: any) {

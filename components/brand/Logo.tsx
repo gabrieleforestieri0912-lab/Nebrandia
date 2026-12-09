@@ -1,30 +1,40 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
+/** Il marchio Nebrandia: il nastro arancio-ciano originale. */
 export function BrandMark({ size = 32, className = '' }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <rect width="64" height="64" rx="16" fill="#17142B" />
-      <path d="M18 46V18l28 28V18" fill="none" stroke="#F1F1F6" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M18 18l28 28" fill="none" stroke="#E4405F" strokeWidth="6" strokeLinecap="round" />
-      <circle cx="46" cy="18" r="4.5" fill="#B9AEF2" />
-    </svg>
+    <Image
+      src="/nebrandia-mark.webp"
+      alt=""
+      aria-hidden="true"
+      width={size}
+      height={size}
+      className={`select-none object-contain ${className}`}
+      priority
+    />
   )
 }
 
 export default function Logo({
   href = '/',
   tone = 'ink',
-  size = 30,
+  size = 32,
+  label = 'Nebrandia',
 }: {
   href?: string
   tone?: 'ink' | 'light'
   size?: number
+  label?: string
 }) {
   return (
-    <Link href={href} className="group inline-flex items-center gap-2.5" aria-label="Nebrandia, torna alla home">
-      <BrandMark size={size} className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105" />
+    <Link href={href} className="group inline-flex items-center gap-2" aria-label={label}>
+      <BrandMark
+        size={size}
+        className="transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:rotate-[-14deg] group-hover:scale-110"
+      />
       <span
-        className={`font-display text-[1.35rem] font-bold tracking-[-0.04em] ${tone === 'light' ? 'text-mist' : 'text-ink'}`}
+        className={`font-display text-[1.35rem] font-bold tracking-[-0.04em] ${tone === 'light' ? 'text-snow' : 'text-ink'}`}
       >
         Nebrandia
       </span>

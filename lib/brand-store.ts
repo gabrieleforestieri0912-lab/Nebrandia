@@ -7,6 +7,9 @@
 
 import { useCallback, useEffect, useState } from 'react'
 
+export type Lang = 'it' | 'en'
+type L = { it: string; en: string }
+
 export type ToneAxis = 'formalita' | 'ironia' | 'nettezza' | 'semplicita'
 
 export interface Pillar {
@@ -45,13 +48,13 @@ export interface PlannedPost {
   notes: string
 }
 
-export const PILLAR_COLORS = ['#E4405F', '#B9AEF2', '#F2B84B', '#5CC8A8', '#7DA7F5']
+export const PILLAR_COLORS = ['#FF5A1F', '#0FA9C6', '#F2B84B', '#5CC8A8', '#7DA7F5']
 
-export const TONE_AXES: { id: ToneAxis; left: string; right: string }[] = [
-  { id: 'formalita', left: 'Formale', right: 'Colloquiale' },
-  { id: 'ironia', left: 'Serio', right: 'Ironico' },
-  { id: 'nettezza', left: 'Prudente', right: 'Netto' },
-  { id: 'semplicita', left: 'Tecnico', right: 'Semplice' },
+export const TONE_AXES: { id: ToneAxis; left: L; right: L }[] = [
+  { id: 'formalita', left: { it: 'Formale', en: 'Formal' }, right: { it: 'Colloquiale', en: 'Casual' } },
+  { id: 'ironia', left: { it: 'Serio', en: 'Serious' }, right: { it: 'Ironico', en: 'Playful' } },
+  { id: 'nettezza', left: { it: 'Prudente', en: 'Measured' }, right: { it: 'Netto', en: 'Blunt' } },
+  { id: 'semplicita', left: { it: 'Tecnico', en: 'Technical' }, right: { it: 'Semplice', en: 'Plain' } },
 ]
 
 export const PLATFORMS: { id: Platform; label: string; formats: string[] }[] = [
@@ -61,11 +64,22 @@ export const PLATFORMS: { id: Platform; label: string; formats: string[] }[] = [
   { id: 'linkedin', label: 'LinkedIn', formats: ['Post', 'Documento', 'Articolo'] },
 ]
 
-export const STATUSES: { id: PostStatus; label: string }[] = [
-  { id: 'idea', label: 'Idea' },
-  { id: 'bozza', label: 'Bozza' },
-  { id: 'programmato', label: 'Programmato' },
-  { id: 'pubblicato', label: 'Pubblicato' },
+/** Format names are stored in Italian; this maps them for display in English. */
+export const FORMAT_EN: Record<string, string> = {
+  Carosello: 'Carousel',
+  Storia: 'Story',
+  'Carosello foto': 'Photo carousel',
+  'Video lungo': 'Long-form video',
+  Documento: 'Document',
+  Articolo: 'Article',
+}
+export const formatLabel = (format: string, lang: Lang) => (lang === 'en' ? FORMAT_EN[format] || format : format)
+
+export const STATUSES: { id: PostStatus; label: L }[] = [
+  { id: 'idea', label: { it: 'Idea', en: 'Idea' } },
+  { id: 'bozza', label: { it: 'Bozza', en: 'Draft' } },
+  { id: 'programmato', label: { it: 'Programmato', en: 'Scheduled' } },
+  { id: 'pubblicato', label: { it: 'Pubblicato', en: 'Published' } },
 ]
 
 export const emptyBrandKit: BrandKit = {
@@ -84,6 +98,16 @@ export const emptyBrandKit: BrandKit = {
     { id: 'p3', name: 'Opinioni', description: 'Le tue posizioni sul tuo settore', color: PILLAR_COLORS[2] },
   ],
 }
+
+const DEFAULT_PILLARS_EN: Pillar[] = [
+  { id: 'p1', name: 'Craft', description: 'What you do and how you do it', color: PILLAR_COLORS[0] },
+  { id: 'p2', name: 'Behind the scenes', description: 'The real work, unfiltered', color: PILLAR_COLORS[1] },
+  { id: 'p3', name: 'Opinions', description: 'Where you stand on your industry', color: PILLAR_COLORS[2] },
+]
+
+/** Starting kit in the user's language (only the sample pillars differ). */
+export const emptyBrandKitFor = (lang: Lang): BrandKit =>
+  lang === 'en' ? { ...emptyBrandKit, pillars: DEFAULT_PILLARS_EN } : emptyBrandKit
 
 export const uid = () => Math.random().toString(36).slice(2, 10)
 
@@ -128,41 +152,51 @@ export function useLocalStore<T>(base: string, userId: string | null | undefined
 }
 
 /** Positioning sentence assembled from the guided answers. */
-export function positioningSentence(kit: BrandKit) {
-  const who = kit.audience.trim() || 'il mio pubblico'
+export function positioningSentence(kit: BrandKit, lang: Lang = 'it') {
+  const en = lang === 'en'
+  const who = kit.audience.trim() || (en ? 'my audience' : 'il mio pubblico')
   const outcome = kit.outcome.trim()
   const method = kit.method.trim()
   const problem = kit.problem.trim()
   if (!outcome && !method && !problem) return ''
-  let s = `Aiuto ${who}`
-  if (outcome) s += ` a ${outcome}`
-  if (method) s += ` grazie a ${method}`
-  if (problem) s += `, senza ${problem}`
+  let s = en ? `I help ${who}` : `Aiuto ${who}`
+  if (outcome) s += en ? ` ${outcome}` : ` a ${outcome}`
+  if (method) s += en ? ` through ${method}` : ` grazie a ${method}`
+  if (problem) s += en ? `, without ${problem}` : `, senza ${problem}`
   return s.replace(/\s+/g, ' ').trim() + '.'
 }
 
 /** Platform bios derived from the kit (deterministic, no AI call needed). */
-export function buildBios(kit: BrandKit) {
+export function buildBios(kit: BrandKit, lang: Lang = 'it') {
+  const en = lang === 'en'
   const role = kit.role.trim() || 'Creator'
   const who = kit.audience.trim()
   const outcome = kit.outcome.trim()
   const pillars = kit.pillars.map((p) => p.name).filter(Boolean)
-  const promise = who && outcome ? `Aiuto ${who} a ${outcome}.` : positioningSentence(kit)
+  const promise = who && outcome ? (en ? `I help ${who} ${outcome}.` : `Aiuto ${who} a ${outcome}.`) : positioningSentence(kit, lang)
+  const list = (n?: number) => (n ? pillars.slice(0, n) : pillars).join(', ').toLowerCase()
   return {
-    instagram: [role, promise, pillars.length ? `Parlo di ${pillars.slice(0, 3).join(', ').toLowerCase()}.` : '']
+    instagram: [role, promise, pillars.length ? (en ? `Talking about ${list(3)}.` : `Parlo di ${list(3)}.`) : '']
       .filter(Boolean)
       .join('\n'),
-    tiktok: [promise || role, pillars[0] ? `Nuovi video su ${pillars[0].toLowerCase()} ogni settimana.` : '']
+    tiktok: [
+      promise || role,
+      pillars[0] ? (en ? `New videos on ${pillars[0].toLowerCase()} every week.` : `Nuovi video su ${pillars[0].toLowerCase()} ogni settimana.`) : '',
+    ]
       .filter(Boolean)
       .join(' '),
     linkedin: [
-      `${role}${who ? ` per ${who}` : ''}`,
+      `${role}${who ? (en ? ` for ${who}` : ` per ${who}`) : ''}`,
       promise,
-      pillars.length ? `Scrivo di ${pillars.join(', ').toLowerCase()}.` : '',
+      pillars.length ? (en ? `I write about ${list()}.` : `Scrivo di ${list()}.`) : '',
     ]
       .filter(Boolean)
       .join(' | '),
-    youtube: [kit.name ? `Ciao, sono ${kit.name}.` : '', promise, pillars.length ? `Su questo canale: ${pillars.join(', ').toLowerCase()}.` : '']
+    youtube: [
+      kit.name ? (en ? `Hi, I'm ${kit.name}.` : `Ciao, sono ${kit.name}.`) : '',
+      promise,
+      pillars.length ? (en ? `On this channel: ${list()}.` : `Su questo canale: ${list()}.`) : '',
+    ]
       .filter(Boolean)
       .join(' '),
   }

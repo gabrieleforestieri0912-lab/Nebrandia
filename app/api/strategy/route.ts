@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken'
 import User from '@/models/User'
 import { checkDailyQueryLimit } from '@/lib/plan'
 import { aiChatJson } from '@/lib/ai'
+import { replyLanguageNote, requestLang } from '@/lib/i18n/request'
 import { buildUserContext } from '@/lib/user-context'
 
 function generateFallbackStrategy(user: any) {
@@ -97,7 +98,7 @@ Rispondi ESCLUSIVAMENTE in JSON valido in questa struttura esatta:
 
     let strategyData = null
     try {
-      const result = await aiChatJson(systemPrompt, [{ role: 'user', content: 'Genera una strategia personalizzata basata sui miei dati.' }])
+      const result = await aiChatJson(systemPrompt + replyLanguageNote(requestLang(request)), [{ role: 'user', content: 'Genera una strategia personalizzata basata sui miei dati.' }])
       const content = result.content
       const jsonMatch = content.match(/\{[\s\S]*\}/)
       if (jsonMatch) {

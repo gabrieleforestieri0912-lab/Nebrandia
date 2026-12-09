@@ -11,6 +11,8 @@ import NavbarWrapper from '@/components/NavbarWrapper'
 import CommandPalette from '@/components/CommandPalette'
 import CookieConsent from '@/components/CookieConsent'
 import { SITE } from '@/lib/site'
+import { getLang } from '@/lib/i18n/server'
+import { THEME_SCRIPT } from '@/lib/theme'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -27,7 +29,10 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: SITE.themeColor,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F5F7FA' },
+    { media: '(prefers-color-scheme: dark)', color: '#07101C' },
+  ],
 }
 
 const jsonLd = {
@@ -38,7 +43,7 @@ const jsonLd = {
       '@id': `${SITE.url}/#organization`,
       name: SITE.name,
       url: SITE.url,
-      logo: `${SITE.url}/nebrandia.svg`,
+      logo: `${SITE.url}/nebrandia-mark.png`,
       description: SITE.description,
       foundingDate: '2025',
       contactPoint: [
@@ -86,13 +91,18 @@ const jsonLd = {
   ],
 }
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang()
+  const tagline = lang === 'en' ? SITE.en.tagline : SITE.tagline
+  const description = lang === 'en' ? SITE.en.description : SITE.description
+  const shortDescription = lang === 'en' ? SITE.en.shortDescription : SITE.shortDescription
+  return {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} | ${SITE.tagline}`,
+    default: `${SITE.name} | ${tagline}`,
     template: `%s | ${SITE.name}`,
   },
-  description: SITE.description,
+  description,
   applicationName: SITE.name,
   keywords: ['personal brand', 'personal branding', 'calendario editoriale', 'piano editoriale', 'content creator', 'brand kit', 'tono di voce', 'analisi Instagram', 'analisi TikTok', 'analisi YouTube', 'AI per contenuti', 'social media analytics', 'creator economy'],
   category: 'personal branding',
@@ -104,16 +114,16 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'it_IT',
+    locale: lang === 'en' ? 'en_US' : 'it_IT',
     url: SITE.url,
     siteName: SITE.name,
-    title: `${SITE.name} | ${SITE.tagline}`,
-    description: SITE.shortDescription,
+    title: `${SITE.name} | ${tagline}`,
+    description: shortDescription,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE.name} | ${SITE.tagline}`,
-    description: SITE.shortDescription,
+    title: `${SITE.name} | ${tagline}`,
+    description: shortDescription,
   },
   robots: {
     index: true,
@@ -126,16 +136,15 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  icons: {
-    icon: '/nebrandia.svg',
-    apple: '/nebrandia.svg',
-  },
+}
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = await getLang()
   return (
-    <html lang="it" data-scroll-behavior="smooth">
+    <html lang={lang} data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -146,7 +155,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <GAProvider>
         <AuthProvider>
-          <LanguageProvider>
+          <LanguageProvider initialLanguage={lang}>
           <ToastProvider>
           <NavbarWrapper>
             <CommandPalette />
