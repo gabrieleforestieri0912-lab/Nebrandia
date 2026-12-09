@@ -1,4 +1,4 @@
-import { Brain, BarChart3, Zap, TrendingUp, Shield, Target } from 'lucide-react'
+import { Brain, BarChart3, Zap, TrendingUp, Shield, Target, Fingerprint, CalendarDays } from 'lucide-react'
 
 export interface Feature {
   slug: string
@@ -20,6 +20,42 @@ export interface Feature {
 }
 
 export const features: Feature[] = [
+  {
+    slug: 'brand-kit',
+    title: 'Brand kit',
+    description: 'Posizionamento, pubblico, tono di voce e pilastri di contenuto in un unico documento vivo.',
+    longDescription: 'Il brand kit è il punto di partenza di Nebrandia. Rispondi a poche domande guidate e ottieni una frase di posizionamento, la descrizione del tuo pubblico, un tono di voce misurato su quattro assi e da tre a cinque pilastri di contenuto. Tutti gli altri strumenti lo leggono, così non devi mai rispiegare chi sei.',
+    icon: Fingerprint,
+    accentColor: '#E4405F',
+    tags: ['Posizionamento', 'Tono di voce', 'Pilastri', 'Bio'],
+    colSpan: 'col-span-12 md:col-span-6',
+    gradientFrom: 'rgba(228,64,95,0.18)',
+    gradientTo: 'rgba(228,64,95,0.04)',
+    borderColor: 'rgba(228,64,95,0.3)',
+    glowColor: 'rgba(228,64,95,0.15)',
+    big: false,
+    wide: false,
+    benefits: ['Una promessa chiara da ripetere ovunque', 'Contenuti AI coerenti con il tuo modo di parlare', 'Bio pronte per Instagram, TikTok, YouTube e LinkedIn'],
+    howItWorks: ['Rispondi alle domande guidate', 'Rivedi posizionamento, tono e pilastri', 'Copia le bio e usa il kit in tutti gli strumenti'],
+  },
+  {
+    slug: 'calendario-editoriale',
+    title: 'Calendario editoriale',
+    description: 'Idee, bozze e contenuti programmati in una vista mese, filtrabile per piattaforma e pilastro.',
+    longDescription: 'Il calendario editoriale di Nebrandia mostra la tua settimana e il tuo mese a colpo d’occhio. Ogni contenuto ha uno stato (idea, bozza, programmato, pubblicato), una piattaforma, un formato e un pilastro del brand kit, così vedi subito se stai parlando sempre dello stesso tema o se una piattaforma è rimasta indietro.',
+    icon: CalendarDays,
+    accentColor: '#17142B',
+    tags: ['Pianificazione', 'Archivio idee', 'Stati del contenuto'],
+    colSpan: 'col-span-12 md:col-span-6',
+    gradientFrom: 'rgba(185,174,242,0.25)',
+    gradientTo: 'rgba(185,174,242,0.05)',
+    borderColor: 'rgba(185,174,242,0.5)',
+    glowColor: 'rgba(185,174,242,0.2)',
+    big: false,
+    wide: false,
+    benefits: ['Costanza senza fogli di calcolo', 'Pilastri bilanciati settimana dopo settimana', 'Le idee non si perdono più nelle note del telefono'],
+    howItWorks: ['Annota le idee nell’archivio', 'Assegna data, piattaforma e pilastro', 'Aggiorna lo stato quando pubblichi'],
+  },
   {
     slug: 'strategie-ai',
     title: 'Strategie AI',

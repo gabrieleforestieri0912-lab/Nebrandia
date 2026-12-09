@@ -37,7 +37,7 @@ export async function POST(req: Request) {
 
     await Notification.create({
       userId: user.id,
-      text: `Il tuo piano ${(planId as string).toUpperCase()} è ora attivo! Grazie per aver scelto Nexyflow.`,
+      text: `Il tuo piano ${(planId as string).toUpperCase()} è ora attivo! Grazie per aver scelto Nebrandia.`,
       type: 'success',
     })
 

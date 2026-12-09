@@ -116,9 +116,9 @@ export default function RecuperaPasswordPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex justify-center mb-8">
-            <img src="/nexyflow.png" alt="Nexyflow" className="w-14 h-14 object-contain" />
+            <img src="/nebrandia.svg" alt="Nebrandia" className="w-14 h-14 object-contain" />
           </Link>
-          <h1 className="text-3xl font-normal text-gray-900 mb-2">Recupera Accesso</h1>
+          <h1 className="font-display text-3xl font-bold tracking-tight text-ink mb-2">Recupera Accesso</h1>
           <p className="text-gray-500">
             {step === 'email' && 'Inserisci la tua email per ricevere un codice di verifica'}
             {step === 'code' && 'Inserisci il codice ricevuto via email'}
@@ -150,13 +150,13 @@ export default function RecuperaPasswordPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nome@esempio.com"
                   onKeyDown={(e) => e.key === 'Enter' && sendCode()}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all text-sm"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all text-sm"
                 />
               </div>
               <button
                 onClick={sendCode}
                 disabled={isLoading || !email}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl bg-coral text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Mail className="w-4 h-4" />}
                 {isLoading ? 'Invio...' : 'Invia Codice'}
@@ -175,13 +175,13 @@ export default function RecuperaPasswordPage() {
                   placeholder="000000"
                   maxLength={6}
                   onKeyDown={(e) => e.key === 'Enter' && verifyCode()}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all text-sm text-center text-2xl tracking-[8px] font-mono"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all text-sm text-center text-2xl tracking-[8px] font-mono"
                 />
               </div>
               <button
                 onClick={verifyCode}
                 disabled={isLoading || code.length !== 6}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2 mb-4"
+                className="w-full py-3 rounded-xl bg-coral text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2 mb-4"
               >
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Key className="w-4 h-4" />}
                 {isLoading ? 'Verifica...' : 'Verifica Codice'}
@@ -189,11 +189,11 @@ export default function RecuperaPasswordPage() {
               <button
                 onClick={resendCode}
                 disabled={resendTimer > 0 || isLoading}
-                className="w-full text-center text-sm text-gray-500 hover:text-[#dc2743] transition-colors disabled:text-gray-300"
+                className="w-full text-center text-sm text-gray-500 hover:text-[#E4405F] transition-colors disabled:text-gray-300"
               >
                 {resendTimer > 0 ? `Invia di nuovo tra ${resendTimer}s` : 'Invia di nuovo il codice'}
               </button>
-              <button onClick={() => setStep('email')} className="flex items-center gap-1 text-sm text-gray-500 hover:text-[#dc2743] transition-colors mt-4 mx-auto">
+              <button onClick={() => setStep('email')} className="flex items-center gap-1 text-sm text-gray-500 hover:text-[#E4405F] transition-colors mt-4 mx-auto">
                 <ArrowLeft className="w-3 h-3" /> Cambia email
               </button>
             </motion.div>
@@ -209,7 +209,7 @@ export default function RecuperaPasswordPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Nuova password (min. 6 caratteri)"
                   minLength={6}
-                  className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all text-sm"
+                  className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all text-sm"
                 />
                 <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3.5 top-1/2 -translate-y-1/2">
                   {showPassword ? <EyeOff className="w-4 h-4 text-gray-400" /> : <Eye className="w-4 h-4 text-gray-400" />}
@@ -223,13 +223,13 @@ export default function RecuperaPasswordPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Conferma nuova password"
                   minLength={6}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all text-sm"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all text-sm"
                 />
               </div>
               <button
                 onClick={resetPassword}
                 disabled={isLoading || !password || !confirmPassword}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl bg-coral text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
                 {isLoading ? 'Reimpostazione...' : 'Reimposta Password'}
@@ -244,7 +244,7 @@ export default function RecuperaPasswordPage() {
               <p className="text-gray-500 mb-6">Ora puoi accedere con la tua nuova password.</p>
               <Link
                 href="/login"
-                className="inline-flex items-center px-6 py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium hover:opacity-90 transition-opacity"
+                className="inline-flex items-center px-6 py-3 rounded-xl bg-coral text-white font-medium hover:opacity-90 transition-opacity"
               >
                 Vai al Login
               </Link>
@@ -253,7 +253,7 @@ export default function RecuperaPasswordPage() {
         </AnimatePresence>
 
         <p className="text-center mt-6 text-sm text-gray-500">
-          <Link href="/login" className="text-[#dc2743] hover:underline font-medium">Torna al login</Link>
+          <Link href="/login" className="text-[#E4405F] hover:underline font-medium">Torna al login</Link>
         </p>
       </div>
     </div>

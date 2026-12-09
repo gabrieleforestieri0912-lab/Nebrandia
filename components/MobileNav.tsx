@@ -2,14 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { LayoutDashboard, BarChart3, Lightbulb, Link2, FileText } from 'lucide-react'
+import { LayoutDashboard, BarChart3, Fingerprint, CalendarDays, FileText } from 'lucide-react'
 
 const tabs = [
-  { href: '/dashboard', label: 'Home', icon: LayoutDashboard, color: '#dc2743' },
-  { href: '/dashboard/analytics', label: 'Analytics', icon: BarChart3, color: '#8b5cf6' },
-  { href: '/dashboard/connect', label: 'Connetti', icon: Link2, color: '#06b6d4' },
-  { href: '/dashboard/strategy', label: 'Strategia', icon: Lightbulb, color: '#f09433' },
-  { href: '/dashboard/tools/content-generator', label: 'Contenuti', icon: FileText, color: '#f09433' },
+  { href: '/dashboard', label: 'Home', icon: LayoutDashboard, color: '#E4405F' },
+  { href: '/dashboard/brand', label: 'Brand', icon: Fingerprint, color: '#E4405F' },
+  { href: '/dashboard/calendar', label: 'Calendario', icon: CalendarDays, color: '#B9AEF2' },
+  { href: '/dashboard/tools/content-generator', label: 'Studio', icon: FileText, color: '#B9AEF2' },
+  { href: '/dashboard/analytics', label: 'Analytics', icon: BarChart3, color: '#E4405F' },
 ]
 
 export default function MobileNav() {
@@ -18,7 +18,7 @@ export default function MobileNav() {
   if (!pathname.startsWith('/dashboard')) return null
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#09090f] border-t border-white/10">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#120F22] border-t border-white/10">
       <div className="flex items-center justify-around py-2 px-2 safe-area-inset-bottom">
         {tabs.map((tab) => {
           const isActive = pathname === tab.href

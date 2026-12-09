@@ -17,7 +17,7 @@ interface Props {
   onClose: () => void
 }
 
-const TOUR_STORAGE_KEY = 'nexyflow_chat_tour_completed'
+const TOUR_STORAGE_KEY = 'nebrandia_chat_tour_completed'
 
 function getTargetRect(selector: string): DOMRect | null {
   const el = document.querySelector<HTMLElement>(selector)
@@ -158,11 +158,11 @@ export default function ChatTour({ t, steps, open, onClose }: Props) {
           style={{ ...tooltipStyle, pointerEvents: 'auto' }}
         >
           {/* Gradient top line */}
-          <div className="h-1.5 bg-linear-to-r from-[#f09433] via-[#dc2743] to-[#bc1888]" />
+          <div className="h-1.5 bg-coral" />
           <div className="p-6">
             <div className="flex items-start justify-between gap-4 mb-3">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#dc2743] mb-1">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#E4405F] mb-1">
                   {t('chat.tour.title')}
                 </p>
                 <h3 className="text-lg font-semibold text-gray-900 leading-snug">{step.title}</h3>
@@ -186,7 +186,7 @@ export default function ChatTour({ t, steps, open, onClose }: Props) {
                   onClick={() => setCurrent(i)}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     i === current
-                      ? 'w-6 bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888]'
+                      ? 'w-6 bg-coral'
                       : 'w-1.5 bg-gray-300 hover:bg-gray-400'
                   }`}
                   aria-label={`${t('chat.tour.step').replace('{current}', String(i + 1)).replace('{total}', String(total))}`}
@@ -213,7 +213,7 @@ export default function ChatTour({ t, steps, open, onClose }: Props) {
                 )}
                 <button
                   onClick={next}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] shadow-lg shadow-red-500/20 hover:shadow-red-500/30 hover:-translate-y-0.5 transition-all"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-coral shadow-lg shadow-red-500/20 hover:shadow-red-500/30 hover:-translate-y-0.5 transition-all"
                 >
                   {isLast ? t('chat.tour.done') : t('chat.tour.next')}
                   {!isLast && <ChevronRight className="w-4 h-4" />}
@@ -231,7 +231,7 @@ export function ReplayTourButton({ t, onClick }: { t: (key: string) => string; o
   return (
     <button
       onClick={onClick}
-      className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-[#dc2743] hover:bg-gray-50 transition-colors"
+      className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-[#E4405F] hover:bg-gray-50 transition-colors"
       title={t('chat.tour.replay')}
     >
       <Play className="w-4 h-4" />

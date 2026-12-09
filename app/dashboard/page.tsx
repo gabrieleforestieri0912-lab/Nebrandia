@@ -114,9 +114,9 @@ export default function DashboardPage() {
       icon: Users,
       change: '+12%',
       cardClass: 'bg-[rgba(220,39,67,0.08)] border-[rgba(220,39,67,0.2)] hover:bg-[rgba(220,39,67,0.12)] hover:border-[rgba(220,39,67,0.35)] hover:shadow-[0_0_30px_rgba(220,39,67,0.12),0_20px_40px_-20px_rgba(0,0,0,0.4)]',
-      iconColor: '#dc2743',
+      iconColor: '#E4405F',
       iconBg: 'rgba(220,39,67,0.15)',
-      sparkColor: '#dc2743',
+      sparkColor: '#E4405F',
       sparkKey: 'followers',
     },
     {
@@ -136,9 +136,9 @@ export default function DashboardPage() {
       icon: TrendingUp,
       change: '+2.5%',
       cardClass: 'bg-[rgba(240,148,51,0.08)] border-[rgba(240,148,51,0.2)] hover:bg-[rgba(240,148,51,0.12)] hover:border-[rgba(240,148,51,0.35)] hover:shadow-[0_0_30px_rgba(240,148,51,0.12),0_20px_40px_-20px_rgba(0,0,0,0.4)]',
-      iconColor: '#f09433',
+      iconColor: '#B9AEF2',
       iconBg: 'rgba(240,148,51,0.15)',
-      sparkColor: '#f09433',
+      sparkColor: '#B9AEF2',
       sparkKey: 'followers',
     },
     {
@@ -177,7 +177,7 @@ export default function DashboardPage() {
   ]
 
   const platformConfig = {
-    instagram: { icon: InstagramIcon, gradient: 'from-[#f09433] via-[#dc2743] to-[#bc1888]' },
+    instagram: { icon: InstagramIcon, gradient: 'from-[#B9AEF2] via-[#E4405F] to-[#C42A4A]' },
     tiktok: { icon: TiktokIcon, gradient: 'from-zinc-900 to-black' },
     youtube: { icon: YoutubeIcon, gradient: 'from-red-600 to-red-800' },
   }
@@ -332,9 +332,9 @@ export default function DashboardPage() {
             <h2 className="text-sm font-normal text-white mb-4">Azioni Rapide</h2>
             <div className="grid grid-cols-2 gap-2.5">
               {[
-                { label: 'Analisi Rapida', sub: 'Analizza un profilo', icon: Sparkles, color: '#dc2743', bg: 'rgba(220,39,67,0.08)', border: 'rgba(220,39,67,0.2)', path: '/dashboard/analyze' },
+                { label: 'Analisi Rapida', sub: 'Analizza un profilo', icon: Sparkles, color: '#E4405F', bg: 'rgba(220,39,67,0.08)', border: 'rgba(220,39,67,0.2)', path: '/dashboard/analyze' },
                 { label: 'Connetti', sub: 'Aggiungi piattaforma', icon: Link2, color: '#06b6d4', bg: 'rgba(6,182,212,0.08)', border: 'rgba(6,182,212,0.2)', path: '/dashboard/connect' },
-                { label: 'Strategia', sub: 'Piano di crescita', icon: BarChart3, color: '#f09433', bg: 'rgba(240,148,51,0.08)', border: 'rgba(240,148,51,0.2)', path: '/dashboard/strategy' },
+                { label: 'Strategia', sub: 'Piano di crescita', icon: BarChart3, color: '#B9AEF2', bg: 'rgba(240,148,51,0.08)', border: 'rgba(240,148,51,0.2)', path: '/dashboard/strategy' },
                 { label: 'Contenuti', sub: 'Genera con AI', icon: Video, color: '#8b5cf6', bg: 'rgba(139,92,246,0.08)', border: 'rgba(139,92,246,0.2)', path: '/dashboard/tools/content-generator' },
               ].map((action) => (
                 <button
@@ -354,17 +354,17 @@ export default function DashboardPage() {
 
         {/* Upgrade banner */}
         {(!user?.plan || user.plan === 'free') && (
-          <div className="relative overflow-hidden rounded-2xl border border-[#dc2743]/20 p-6" style={{ animation: 'fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both' }}>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#f09433]/8 via-[#dc2743]/8 to-[#bc1888]/8" />
+          <div className="relative overflow-hidden rounded-2xl border border-[#E4405F]/20 p-6" style={{ animation: 'fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both' }}>
+            <div className="absolute inset-0 bg-coral/10" />
             <div className="absolute inset-0 opacity-[0.02] will-change-transform" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'1\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")' }} />
             <div className="relative flex items-center justify-between">
               <div>
-                <h3 className="text-base font-normal text-white mb-0.5 flex items-center gap-2">Passa al Piano Pro <Sparkles className="w-4 h-4 text-[#f09433]" /></h3>
+                <h3 className="text-base font-normal text-white mb-0.5 flex items-center gap-2">Passa al Piano Pro <Sparkles className="w-4 h-4 text-[#B9AEF2]" /></h3>
                 <p className="text-gray-400 text-sm">Sblocca query AI illimitate e analisi avanzate.</p>
               </div>
               <button
                 onClick={() => router.push('/pricing')}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium text-sm hover:opacity-90 hover:shadow-lg hover:shadow-red-500/20 transition-all flex-shrink-0"
+                className="px-5 py-2.5 rounded-xl bg-coral text-white font-medium text-sm hover:opacity-90 hover:shadow-lg hover:shadow-red-500/20 transition-all flex-shrink-0"
               >
                 Aggiorna ora
               </button>

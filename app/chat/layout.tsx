@@ -1,6 +1,6 @@
 export const metadata = {
   title: 'AI Chat',
-  description: 'Chat with Nexyflow AI to get instant personalized insights and growth strategies for your social media.',
+  description: "Chatta con l'AI di Nebrandia: consigli su contenuti e crescita basati sul tuo brand kit e sui tuoi dati.",
   robots: { index: false, follow: false },
 }
 

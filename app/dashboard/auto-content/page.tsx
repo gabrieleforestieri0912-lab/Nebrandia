@@ -31,7 +31,7 @@ interface ContentPlan {
 }
 
 const platformConfig: Record<string, { icon: any; gradient: string; label: string }> = {
-  instagram: { icon: InstagramIcon, gradient: 'from-[#f09433] via-[#dc2743] to-[#bc1888]', label: 'Instagram' },
+  instagram: { icon: InstagramIcon, gradient: 'from-[#B9AEF2] via-[#E4405F] to-[#C42A4A]', label: 'Instagram' },
   tiktok: { icon: TiktokIcon, gradient: 'from-zinc-900 to-black', label: 'TikTok' },
   youtube: { icon: YoutubeIcon, gradient: 'from-red-600 to-red-800', label: 'YouTube' },
 }
@@ -103,7 +103,7 @@ export default function AutoContentPage() {
   }
 
   if (loading) return (
-    <ProtectedRoute><div className="flex items-center justify-center min-h-[60vh]"><Loader2 className="w-8 h-8 animate-spin text-[#dc2743]" /></div></ProtectedRoute>
+    <ProtectedRoute><div className="flex items-center justify-center min-h-[60vh]"><Loader2 className="w-8 h-8 animate-spin text-[#E4405F]" /></div></ProtectedRoute>
   )
 
   const currentDay = plan?.schedule?.[currentDayIndex]
@@ -116,7 +116,7 @@ export default function AutoContentPage() {
       <div className="space-y-6 pb-8">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center shadow-lg shadow-red-500/20">
+            <div className="w-12 h-12 rounded-2xl bg-coral flex items-center justify-center shadow-lg shadow-red-500/20">
               <Calendar className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -137,7 +137,7 @@ export default function AutoContentPage() {
             <button
               onClick={() => generatePlan(true)}
               disabled={generating}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white text-sm font-medium hover:opacity-90 active:scale-95 transition-all disabled:opacity-50 shadow-lg shadow-red-500/10"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-coral text-white text-sm font-medium hover:opacity-90 active:scale-95 transition-all disabled:opacity-50 shadow-lg shadow-red-500/10"
             >
               {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
               {generating ? 'Generazione...' : 'Rigenera'}
@@ -295,7 +295,7 @@ export default function AutoContentPage() {
             </div>
             <h3 className="text-lg font-normal text-white">Nessuna piattaforma connessa</h3>
             <p className="text-sm text-gray-500 text-center max-w-md">Collega almeno un profilo social per generare automaticamente un piano editoriale personalizzato.</p>
-            <button onClick={() => window.location.href = '/dashboard/connect'} className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white text-sm">Connetti Piattaforme</button>
+            <button onClick={() => window.location.href = '/dashboard/connect'} className="px-5 py-2.5 rounded-xl bg-coral text-white text-sm">Connetti Piattaforme</button>
           </div>
         )}
       </div>

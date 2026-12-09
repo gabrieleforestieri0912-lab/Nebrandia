@@ -1,6 +1,6 @@
 export const metadata = {
   title: 'Login',
-  description: 'Sign in to Nexyflow to access your AI-powered social media analytics dashboard.',
+  description: 'Accedi a Nebrandia: brand kit, calendario editoriale, studio AI e analytics del tuo personal brand.',
   robots: { index: false, follow: false },
 }
 

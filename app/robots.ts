@@ -1,3 +1,4 @@
+import { SITE } from '@/lib/site'
 import type { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
@@ -86,6 +87,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow,
       },
     ],
-    sitemap: 'https://nexyflow.vercel.app/sitemap.xml',
+    sitemap: `${SITE.url}/sitemap.xml`,
   }
 }

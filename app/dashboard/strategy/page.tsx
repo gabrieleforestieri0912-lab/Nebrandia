@@ -31,7 +31,7 @@ export default function StrategyPage() {
     return (
       <ProtectedRoute>
         <div className="flex items-center justify-center min-h-[60vh]">
-          <Loader2 className="w-8 h-8 animate-spin text-[#dc2743]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#E4405F]" />
         </div>
       </ProtectedRoute>
     )
@@ -75,7 +75,7 @@ export default function StrategyPage() {
           </div>
           <Link
             href="/dashboard/connect"
-            className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-red-500/10"
+            className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-coral text-white font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-red-500/10"
           >
             Connetti Account
           </Link>
@@ -94,9 +94,9 @@ export default function StrategyPage() {
 
         {/* Competitor analysis */}
         <div className="bg-white/[0.04] backdrop-blur-[12px] border border-white/[0.08] rounded-2xl p-6 shadow-xl relative overflow-hidden">
-          <div className="absolute -right-24 -top-24 w-48 h-48 bg-[#dc2743]/5 blur-[60px] rounded-full pointer-events-none" />
+          <div className="absolute -right-24 -top-24 w-48 h-48 bg-[#E4405F]/5 blur-[60px] rounded-full pointer-events-none" />
           <div className="flex items-center gap-2 mb-6">
-            <Target className="w-5 h-5 text-[#dc2743]" />
+            <Target className="w-5 h-5 text-[#E4405F]" />
             <h2 className="text-lg font-normal text-white">Analisi Competitore di Nicchia</h2>
           </div>
           <div className="overflow-x-auto">
@@ -130,8 +130,8 @@ export default function StrategyPage() {
         {/* Insight metrics */}
         <div className="grid md:grid-cols-3 gap-6">
           <div className="bg-white/[0.04] backdrop-blur-[12px] border border-white/[0.08] rounded-2xl p-6 relative overflow-hidden group hover:border-white/10 transition-all duration-300">
-            <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#dc2743]/5 to-transparent blur-2xl rounded-full" />
-            <Rocket className="w-5 h-5 text-[#dc2743] mb-3 group-hover:scale-110 transition-transform" />
+            <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#E4405F]/5 to-transparent blur-2xl rounded-full" />
+            <Rocket className="w-5 h-5 text-[#E4405F] mb-3 group-hover:scale-110 transition-transform" />
             <p className="text-xs text-gray-500 uppercase font-normal tracking-wider mb-1">Velocità di Crescita</p>
             <p className="text-2xl font-normal text-white">{insights.growthSpeed}</p>
           </div>
@@ -150,11 +150,11 @@ export default function StrategyPage() {
         </div>
 
         {/* AI Recommendations */}
-        <div className="bg-[#dc2743]/5 border border-[#dc2743]/20 rounded-2xl p-6 relative overflow-hidden">
-          <div className="absolute -left-12 -bottom-12 w-32 h-32 bg-[#dc2743]/10 blur-[40px] rounded-full pointer-events-none" />
+        <div className="bg-[#E4405F]/5 border border-[#E4405F]/20 rounded-2xl p-6 relative overflow-hidden">
+          <div className="absolute -left-12 -bottom-12 w-32 h-32 bg-[#E4405F]/10 blur-[40px] rounded-full pointer-events-none" />
           <div className="flex items-start gap-3 relative z-10">
-            <div className="p-2 bg-[#dc2743]/10 border border-[#dc2743]/20 rounded-xl">
-              <Lightbulb className="w-5 h-5 text-[#dc2743] flex-shrink-0" />
+            <div className="p-2 bg-[#E4405F]/10 border border-[#E4405F]/20 rounded-xl">
+              <Lightbulb className="w-5 h-5 text-[#E4405F] flex-shrink-0" />
             </div>
             <div>
               <h3 className="font-normal text-white mb-1">Raccomandazione Strategica AI</h3>
@@ -166,7 +166,7 @@ export default function StrategyPage() {
         {/* Editorial content plan */}
         <div className="bg-white/[0.04] backdrop-blur-[12px] border border-white/[0.08] rounded-2xl p-6">
           <div className="flex items-center gap-2 mb-6">
-            <ListChecks className="w-5 h-5 text-[#dc2743]" />
+            <ListChecks className="w-5 h-5 text-[#E4405F]" />
             <h2 className="text-lg font-normal text-white">Piano Editoriale di Crescita (4 Settimane)</h2>
           </div>
           <div className="grid md:grid-cols-2 gap-4">
@@ -174,10 +174,10 @@ export default function StrategyPage() {
               <div key={i} className="p-5 rounded-xl bg-white/[0.01] border border-white/5 hover:border-white/10 hover:bg-white/[0.02] transition-all duration-300">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-[#dc2743]" />
+                    <Clock className="w-4 h-4 text-[#E4405F]" />
                     <span className="font-normal text-white">{week.week}</span>
                   </div>
-                  <span className="text-[10px] uppercase tracking-wider font-normal text-[#dc2743] px-2 py-0.5 rounded bg-[#dc2743]/10 border border-[#dc2743]/15">
+                  <span className="text-[10px] uppercase tracking-wider font-normal text-[#E4405F] px-2 py-0.5 rounded bg-[#E4405F]/10 border border-[#E4405F]/15">
                     Focus
                   </span>
                 </div>
@@ -185,7 +185,7 @@ export default function StrategyPage() {
                 <ul className="space-y-2">
                   {week.tasks.map((task, j) => (
                     <li key={j} className="flex items-start gap-2.5 text-xs text-gray-400 leading-relaxed">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#dc2743] mt-1.5 flex-shrink-0" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#E4405F] mt-1.5 flex-shrink-0" />
                       {task}
                     </li>
                   ))}

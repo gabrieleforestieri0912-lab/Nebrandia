@@ -50,7 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
       const data = await res.json()
       if (data.user) {
-        identifyGA({ email: data.user.email, name: data.user.name, plan: data.user.plan })
+        identifyGA({ plan: data.user.plan })
         setUser(data.user)
       } else {
         setUser(null)
@@ -77,7 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     if (data.user) {
-      identifyGA({ email: data.user.email, name: data.user.name })
+      identifyGA({ plan: data.user.plan })
       trackGAEvent('login', { method: 'email' })
       setUser(data.user)
     }
@@ -99,7 +99,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     if (data.user) {
-      identifyGA({ email: data.user.email, name: data.user.name })
+      identifyGA({ plan: data.user.plan })
       trackGAEvent('sign_up', { method: 'email' })
       setUser(data.user)
     }
@@ -121,7 +121,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     if (data.user) {
-      identifyGA({ email: data.user.email, name: data.user.name })
+      identifyGA({ plan: data.user.plan })
       trackGAEvent('login', { method: 'google' })
       setUser(data.user)
     }

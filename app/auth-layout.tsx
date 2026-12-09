@@ -1,5 +1,4 @@
 'use client'
-/* eslint-disable @next/next/no-img-element */
 
 import { motion, AnimatePresence } from 'framer-motion'
 import { usePathname } from 'next/navigation'
@@ -44,7 +43,7 @@ const AuthSliceAnimation = ({ isAnimating }: { isAnimating: boolean }) => (
           initial="initial"
           animate="animate"
           exit="exit"
-          className="absolute top-0 h-full bg-gradient-to-br from-[#f09433]/20 via-[#dc2743]/10 to-[#bc1888]/20"
+          className="absolute top-0 h-full bg-coral/10"
           style={{
             left: `${(i * 100) / SLICE_COUNT}%`,
             width: `${100 / SLICE_COUNT}%`,
@@ -74,8 +73,8 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
   }, [pathname])
 
   return (
-    <div className="h-screen bg-white flex flex-col lg:flex-row overflow-hidden relative">
-      <Link href="/" className="absolute top-4 left-4 z-30 text-sm text-gray-500 hover:text-[#dc2743] transition-colors">
+    <div className="h-screen bg-mist flex flex-col lg:flex-row overflow-hidden relative">
+      <Link href="/" className="nb-link absolute top-5 left-5 z-30 text-sm text-slate hover:text-ink transition-colors">
         ← Torna alla home
       </Link>
       <AnimatePresence mode="wait">
@@ -102,26 +101,22 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         </motion.div>
       </AnimatePresence>
 
-      <div className="hidden lg:flex flex-1 bg-gradient-to-br from-[#f09433]/20 via-[#dc2743]/10 to-[#bc1888]/20 items-center justify-center p-12 overflow-hidden">
+      <div className="hidden lg:flex flex-1 bg-ink text-mist items-end p-14 overflow-hidden relative">
+        <svg aria-hidden="true" viewBox="0 0 400 400" className="absolute -right-24 -top-24 h-[520px] w-[520px] text-white/[0.06]">
+          <path d="M80 330V70l240 260V70" fill="none" stroke="currentColor" strokeWidth="40" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="max-w-lg text-center"
+          className="relative max-w-md"
         >
-          <div className="flex justify-center gap-6 mb-8">
-            <div className="w-16 h-16 rounded-2xl bg-white border border-gray-100 flex items-center justify-center shadow-lg">
-              <img src="/icons/instagram.svg" alt="Instagram" width={40} height={40} className="w-10 h-10" />
-            </div>
-            <div className="w-16 h-16 rounded-2xl bg-white border border-gray-100 flex items-center justify-center shadow-lg">
-              <img src="/icons/tiktok.svg" alt="TikTok" width={32} height={32} className="w-8 h-8" />
-            </div>
-            <div className="w-16 h-16 rounded-2xl bg-white border border-gray-100 flex items-center justify-center shadow-lg">
-              <img src="/icons/youtube.svg" alt="YouTube" width={32} height={32} className="w-8 h-8" />
-            </div>
-          </div>
-          <h3 className="text-2xl font-normal text-gray-900 mb-2">Gestisci tutti i tuoi social in un unico posto</h3>
-          <p className="text-gray-600">Analisi AI, contenuti ottimizzati e crescita accelerata su Instagram, TikTok e YouTube.</p>
+          <p className="font-display text-4xl font-bold leading-[1.05] tracking-tight">
+            Definisci chi sei. Pianifica cosa dici. Misura cosa funziona.
+          </p>
+          <p className="mt-6 text-mist/60 leading-relaxed">
+            Brand kit, calendario editoriale, studio AI e analytics di Instagram, TikTok e YouTube in un solo posto.
+          </p>
         </motion.div>
       </div>
     </div>

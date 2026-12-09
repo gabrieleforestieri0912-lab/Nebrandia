@@ -14,7 +14,7 @@ interface AnalyticsChartProps {
 }
 
 const modeConfig = {
-  followers: { color: '#dc2743', label: 'Follower' },
+  followers: { color: '#E4405F', label: 'Follower' },
   views: { color: '#8b5cf6', label: 'Visualizzazioni' },
 }
 

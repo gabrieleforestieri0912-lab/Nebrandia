@@ -12,15 +12,15 @@ export async function POST(req: Request) {
 
     const planDetails: Record<string, { name: string; amount: number }> = {
       pro: {
-        name: 'Nexyflow Pro',
+        name: 'Nebrandia Pro',
         amount: 999,
       },
       business: {
-        name: 'Nexyflow Business',
+        name: 'Nebrandia Business',
         amount: 1999,
       },
       enterprise: {
-        name: 'Nexyflow Enterprise',
+        name: 'Nebrandia Enterprise',
         amount: 2999,
       }
     }
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
             currency: 'eur',
             product_data: {
               name: plan.name,
-              description: 'Abbonamento mensile a Nexyflow',
+              description: 'Abbonamento mensile a Nebrandia',
             },
             unit_amount: plan.amount,
             recurring: {

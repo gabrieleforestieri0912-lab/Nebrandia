@@ -11,7 +11,7 @@ export async function POST(req: Request) {
     }
 
     await resend.emails.send({
-      from: 'Nexyflow <onboarding@resend.dev>',
+      from: 'Nebrandia <onboarding@resend.dev>',
       replyTo: email,
       to: process.env.CONTACT_EMAIL || 'gabriele.forestieri0912@gmail.com',
       subject: `Nuovo contatto da ${name}`,

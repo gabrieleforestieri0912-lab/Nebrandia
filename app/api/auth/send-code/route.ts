@@ -33,23 +33,23 @@ export async function POST(request: Request) {
       const html = `
         <div style="max-width:480px;margin:0 auto;padding:32px 24px;font-family:Arial,sans-serif;background:#fff;border-radius:16px;border:1px solid #eee;">
           <div style="text-align:center;margin-bottom:24px;">
-            <img src="https://nexyflow.app/nexyflow.png" alt="Nexyflow" style="width:48px;height:48px;border-radius:12px;" />
+            <span style="display:inline-block;padding:10px 16px;border-radius:12px;background:#17142B;color:#F1F1F6;font-weight:800;font-size:18px;letter-spacing:-0.02em;">Nebrandia</span>
           </div>
           <h1 style="font-size:24px;font-weight:800;color:#111;text-align:center;margin:0 0 8px;">Recupero Accesso</h1>
           <p style="color:#666;text-align:center;margin:0 0 24px;font-size:15px;line-height:1.5;">
             Usa il codice qui sotto per reimpostare la tua password. Il codice scade tra <strong>5 minuti</strong>.
           </p>
           <div style="background:#f9f9f9;border-radius:12px;padding:24px;text-align:center;margin-bottom:24px;">
-            <span style="font-size:36px;font-weight:800;letter-spacing:8px;color:#dc2743;font-family:monospace;">${code}</span>
+            <span style="font-size:36px;font-weight:800;letter-spacing:8px;color:#E4405F;font-family:monospace;">${code}</span>
           </div>
           <p style="color:#999;font-size:13px;text-align:center;margin:0;">Se non hai richiesto tu questo codice, ignora questa email.</p>
         </div>
       `;
 
       await resend.emails.send({
-        from: "Nexyflow <onboarding@resend.dev>",
+        from: "Nebrandia <onboarding@resend.dev>",
         to: email,
-        subject: "Il tuo codice di recupero Nexyflow",
+        subject: "Il tuo codice di recupero Nebrandia",
         html,
       });
     } catch (emailErr) {

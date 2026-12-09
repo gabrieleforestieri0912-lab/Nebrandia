@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { CONSENT_EVENT, readConsent } from '@/lib/consent'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { GoogleAnalytics as NextGALib } from '@next/third-parties/google'
 
@@ -22,7 +23,16 @@ function GAPageView() {
 }
 
 export function GAProvider({ children }: { children: React.ReactNode }) {
-  if (!gaId) return <>{children}</>
+  const [allowed, setAllowed] = useState(false)
+
+  useEffect(() => {
+    const sync = () => setAllowed(readConsent() === 'accepted')
+    sync()
+    window.addEventListener(CONSENT_EVENT, sync)
+    return () => window.removeEventListener(CONSENT_EVENT, sync)
+  }, [])
+
+  if (!gaId || !allowed) return <>{children}</>
 
   return (
     <>

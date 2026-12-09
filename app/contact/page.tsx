@@ -32,10 +32,10 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white pt-24 pb-16">
+    <div className="nb-page min-h-screen pt-28 pb-16">
       <div className="max-w-4xl mx-auto px-4">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-normal text-gray-900 mb-4">Contattaci</h1>
+          <h1 className="nb-h2 mb-4">Contattaci</h1>
           <p className="text-gray-600 text-lg">Hai domande? Siamo qui per aiutarti.</p>
         </div>
 
@@ -59,7 +59,7 @@ export default function ContactPage() {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all"
                 />
                 <input
                   type="email"
@@ -67,7 +67,7 @@ export default function ContactPage() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   required
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all"
                 />
                 <textarea
                   placeholder="Il tuo messaggio"
@@ -75,13 +75,13 @@ export default function ContactPage() {
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   required
                   rows={5}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all resize-none"
                 />
                 {error && <p className="text-red-500 text-sm">{error}</p>}
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-coral text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
                 >
                   {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   {isLoading ? 'Invio in corso...' : 'Invia Messaggio'}
@@ -92,17 +92,17 @@ export default function ContactPage() {
 
           <div className="space-y-6">
             <div className="bg-gray-50 rounded-2xl p-6">
-              <Mail className="w-6 h-6 text-[#dc2743] mb-3" />
+              <Mail className="w-6 h-6 text-[#E4405F] mb-3" />
               <h3 className="font-normal text-gray-900 mb-1">Email</h3>
               <p className="text-gray-600 text-sm">gabriele.forestieri0912@gmail.com</p>
             </div>
             <div className="bg-gray-50 rounded-2xl p-6">
-              <Clock className="w-6 h-6 text-[#dc2743] mb-3" />
+              <Clock className="w-6 h-6 text-[#E4405F] mb-3" />
               <h3 className="font-normal text-gray-900 mb-1">Tempi di Risposta</h3>
               <p className="text-gray-600 text-sm">Entro 24 ore lavorative</p>
             </div>
             <div className="bg-gray-50 rounded-2xl p-6">
-              <MessageSquare className="w-6 h-6 text-[#dc2743] mb-3" />
+              <MessageSquare className="w-6 h-6 text-[#E4405F] mb-3" />
               <h3 className="font-normal text-gray-900 mb-1">Assistenza</h3>
               <p className="text-gray-600 text-sm">Disponibile dal lunedì al venerdì</p>
             </div>

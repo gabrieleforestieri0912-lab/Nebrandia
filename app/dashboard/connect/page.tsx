@@ -22,7 +22,7 @@ interface ConnectData {
 }
 
 const platforms: PlatformConfig[] = [
-  { id: 'instagram', name: 'Instagram', icon: InstagramIcon, color: 'from-pink-500 to-purple-500', gradient: 'from-[#f09433] via-[#dc2743] to-[#bc1888]' },
+  { id: 'instagram', name: 'Instagram', icon: InstagramIcon, color: 'from-pink-500 to-purple-500', gradient: 'from-[#B9AEF2] via-[#E4405F] to-[#C42A4A]' },
   { id: 'tiktok', name: 'TikTok', icon: TiktokIcon, color: 'from-zinc-900 to-black', gradient: 'from-zinc-900 to-black' },
   { id: 'youtube', name: 'YouTube', icon: YoutubeIcon, color: 'from-red-600 to-red-800', gradient: 'from-[#FF0000] to-[#c4302b]' },
 ]
@@ -111,7 +111,7 @@ export default function ConnectPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-[#dc2743]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#E4405F]" />
       </div>
     )
   }
@@ -179,7 +179,7 @@ export default function ConnectPage() {
                     <button
                       onClick={() => setShowModal(platform.id)}
                       disabled={connecting === platform.id}
-                      className="w-full py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium text-sm hover:opacity-90 active:scale-[0.98] shadow-lg shadow-red-500/10 hover:shadow-red-500/20 transition-all duration-200 disabled:opacity-50 flex items-center justify-center gap-2"
+                      className="w-full py-3 rounded-xl bg-coral text-white font-medium text-sm hover:opacity-90 active:scale-[0.98] shadow-lg shadow-red-500/10 hover:shadow-red-500/20 transition-all duration-200 disabled:opacity-50 flex items-center justify-center gap-2"
                     >
                       {connecting === platform.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Link2 className="w-4 h-4" />}
                       Connetti {platform.name}
@@ -208,7 +208,7 @@ export default function ConnectPage() {
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Decorative glow */}
-                <div className="absolute -top-20 -left-20 w-40 h-40 bg-[#dc2743]/10 blur-[50px] rounded-full pointer-events-none" />
+                <div className="absolute -top-20 -left-20 w-40 h-40 bg-[#E4405F]/10 blur-[50px] rounded-full pointer-events-none" />
                 
                 <div className="flex items-center justify-between mb-6 relative z-10">
                   <h3 className="text-lg font-normal text-white">Connetti {platforms.find(p => p.id === showModal)?.name}</h3>
@@ -228,7 +228,7 @@ export default function ConnectPage() {
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder={`Esempio: @username o nome canale`}
                     onKeyDown={(e) => e.key === 'Enter' && handleConnect(showModal)}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all text-sm"
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all text-sm"
                   />
                   
                   <div className="flex gap-3 pt-2">
@@ -241,7 +241,7 @@ export default function ConnectPage() {
                     <button
                       onClick={() => handleConnect(showModal)}
                       disabled={!username.trim()}
-                      className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium text-sm disabled:opacity-50 transition-opacity"
+                      className="flex-1 py-3 rounded-xl bg-coral text-white font-medium text-sm disabled:opacity-50 transition-opacity"
                     >
                       Connetti Ora
                     </button>

@@ -7,11 +7,20 @@ import Link from 'next/link'
 
 const faqs = [
   {
-    category: 'Getting Started',
+    category: 'Primi passi',
     icon: Rocket,
     questions: [
       { q: 'Come creare un account?', a: 'Clicca su "Inizia Gratis", inserisci nome, email e password. Puoi anche registrarti con Google in un click.' },
-      { q: 'Come funziona Nexyflow?', a: 'Connetti i tuoi profili social e la nostra AI analizzerà le metriche per fornirti insights e strategie personalizzate.' },
+      { q: 'Come funziona Nebrandia?', a: 'Segui il metodo in quattro passaggi: compila il brand kit, pianifica i contenuti nel calendario, scrivi le bozze con lo studio AI e collega i profili per misurare i risultati.' },
+    ],
+  },
+  {
+    category: 'Brand kit e calendario',
+    icon: BarChart3,
+    questions: [
+      { q: 'Dove vengono salvati brand kit e calendario?', a: 'Per ora nel tuo browser (localStorage), collegati al tuo account. Se cambi dispositivo o cancelli i dati del browser non li ritrovi: la sincronizzazione sul cloud è in arrivo.' },
+      { q: 'Quanti pilastri di contenuto posso creare?', a: 'Da uno a cinque. Ne consigliamo tre: abbastanza per variare, pochi abbastanza per essere riconoscibile.' },
+      { q: 'Il calendario pubblica i contenuti al posto mio?', a: 'No. Il calendario serve a pianificare e a tenere traccia dello stato di ogni contenuto. La pubblicazione resta sulle singole piattaforme.' },
     ],
   },
   {
@@ -26,7 +35,7 @@ const faqs = [
     category: 'Piani e Fatturazione',
     icon: CreditCard,
     questions: [
-      { q: 'Quali piani offrite?', a: 'Free (3 query/giorno), Pro (€9.99/mese, query illimitate), Enterprise (€29.99/mese, tutto incluso).' },
+      { q: 'Quali piani offrite?', a: 'Free (gratis, 3 richieste AI al giorno), Pro (9,99€/mese), Business (19,99€/mese) ed Enterprise (29,99€/mese). Il confronto completo è nella pagina Prezzi.' },
       { q: 'Posso cambiare piano?', a: 'Sì, puoi fare upgrade o downgrade in qualsiasi momento dalle impostazioni.' },
     ],
   },
@@ -73,10 +82,10 @@ export default function HelpPage() {
     : faqs
 
   return (
-    <div className="min-h-screen bg-white pt-24 pb-16">
+    <div className="nb-page min-h-screen pt-28 pb-16">
       <div className="max-w-3xl mx-auto px-4">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-normal text-gray-900 mb-4">Centro Assistenza</h1>
+          <h1 className="nb-h2 mb-4">Centro Assistenza</h1>
           <p className="text-gray-600 mb-8">Come possiamo aiutarti?</p>
           <div className="relative max-w-md mx-auto">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -85,7 +94,7 @@ export default function HelpPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cerca nella guida..."
-              className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all"
+              className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all"
             />
           </div>
         </div>
@@ -94,7 +103,7 @@ export default function HelpPage() {
           {filtered.map((category) => (
             <div key={category.category}>
               <div className="flex items-center gap-2 mb-4">
-                <category.icon className="w-5 h-5 text-[#dc2743]" />
+                <category.icon className="w-5 h-5 text-[#E4405F]" />
                 <h2 className="text-lg font-normal text-gray-900">{category.category}</h2>
               </div>
               <div className="space-y-2">
@@ -130,12 +139,12 @@ export default function HelpPage() {
         </div>
 
         <div className="text-center mt-12 p-8 bg-gray-50 rounded-2xl">
-          <MessageCircle className="w-8 h-8 text-[#dc2743] mx-auto mb-3" />
+          <MessageCircle className="w-8 h-8 text-[#E4405F] mx-auto mb-3" />
           <h3 className="text-lg font-normal text-gray-900 mb-2">Non hai trovato risposta?</h3>
           <p className="text-gray-600 mb-4">Il nostro team è pronto ad aiutarti.</p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-coral text-white font-medium hover:opacity-90 transition-opacity"
           >
             <MessageCircle className="w-4 h-4" />
             Contattaci

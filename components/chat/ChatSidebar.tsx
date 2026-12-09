@@ -43,7 +43,7 @@ export default function ChatSidebar({
               <PanelLeftClose className="w-5 h-5" />
             </button>
           </div>
-          <button onClick={onNewChat} data-tour-target="new-chat" className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] rounded-xl text-white font-medium shadow-lg hover:shadow-xl transition-all">
+          <button onClick={onNewChat} data-tour-target="new-chat" className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-coral rounded-xl text-white font-medium shadow-lg hover:shadow-xl transition-all">
             <Plus className="w-5 h-5" />
             <span>{t('chat.newChat')}</span>
           </button>
@@ -65,7 +65,7 @@ export default function ChatSidebar({
         </div>
         <div className="p-4 border-t border-gray-200" data-tour-target="account">
           <button onClick={onToggleAccount} className="flex items-center gap-3 px-4 py-3 w-full hover:bg-gray-50 rounded-xl transition-colors">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-r from-[#f09433] to-[#dc2743] flex items-center justify-center text-white text-sm font-medium overflow-hidden flex-shrink-0">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-r from-coral to-coral-deep flex items-center justify-center text-white text-sm font-medium overflow-hidden flex-shrink-0">
               {userAvatar ? <img src={userAvatar} alt={userName || ''} className="w-full h-full object-cover" /> : <span>{userName?.charAt(0).toUpperCase()}</span>}
             </div>
             <div className="flex-1 min-w-0 text-left">
@@ -97,7 +97,7 @@ export default function ChatSidebar({
           <button onClick={onToggleSidebar} className="p-2 hover:bg-gray-100 rounded-xl transition-colors"><PanelLeftClose className="w-5 h-5 text-gray-500" /></button>
         </div>
         <div className="px-4 pb-4">
-          <button onClick={onNewChat} className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] rounded-xl text-white font-medium shadow-lg hover:shadow-xl transition-all">
+          <button onClick={onNewChat} className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-coral rounded-xl text-white font-medium shadow-lg hover:shadow-xl transition-all">
             <Plus className="w-5 h-5" /><span>{t('chat.newChat')}</span>
           </button>
         </div>
@@ -118,7 +118,7 @@ export default function ChatSidebar({
         </div>
         <div className="p-4 border-t border-gray-200" data-tour-target="account">
           <button onClick={onToggleAccount} className="flex items-center gap-3 px-4 py-3 w-full hover:bg-gray-50 rounded-xl transition-colors">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-r from-[#f09433] to-[#dc2743] flex items-center justify-center text-white text-sm font-medium overflow-hidden flex-shrink-0">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-r from-coral to-coral-deep flex items-center justify-center text-white text-sm font-medium overflow-hidden flex-shrink-0">
               {userAvatar ? <img src={userAvatar} alt={userName || ''} className="w-full h-full object-cover" /> : <span>{userName?.charAt(0).toUpperCase()}</span>}
             </div>
             <div className="flex-1 min-w-0 text-left">

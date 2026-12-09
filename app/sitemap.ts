@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next'
 import { features } from '@/lib/features-data'
+import { SITE } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://nexyflow.vercel.app'
+  const baseUrl = SITE.url
   const today = new Date()
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -23,6 +24,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: today,
       changeFrequency: 'monthly',
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: today,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/changelog`,
+      lastModified: today,
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/cookie`,
+      lastModified: today,
+      changeFrequency: 'yearly',
+      priority: 0.3,
     },
     {
       url: `${baseUrl}/help`,

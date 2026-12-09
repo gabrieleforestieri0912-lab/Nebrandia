@@ -57,11 +57,11 @@ export default function LoginPage() {
         transition={{ duration: 0.3 }}
       >
         <div className="flex justify-center mb-6">
-          <img src="/nexyflow.png" alt="Nexyflow" className="w-14 h-14 object-contain" />
+          <img src="/nebrandia.svg" alt="Nebrandia" className="w-14 h-14 object-contain" />
         </div>
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-normal text-gray-900 mb-2">Bentornato</h1>
-          <p className="text-gray-500">Accedi al tuo account Nexyflow</p>
+          <h1 className="font-display text-3xl font-bold tracking-tight text-ink mb-2">Bentornato</h1>
+          <p className="text-slate">Accedi al tuo account Nebrandia</p>
         </div>
 
         <AnimatePresence>
@@ -101,7 +101,7 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nome@esempio.com"
                 required
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all text-sm"
+                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all text-sm"
               />
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 required
-                className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all text-sm"
+                className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all text-sm"
               />
               <button
                 type="button"
@@ -130,10 +130,10 @@ export default function LoginPage() {
 
           <div className="flex items-center justify-between">
             <label className="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" className="w-4 h-4 rounded border-gray-300 text-[#dc2743] focus:ring-[#dc2743]" />
+              <input type="checkbox" className="w-4 h-4 rounded border-gray-300 text-[#E4405F] focus:ring-[#E4405F]" />
               <span className="text-sm text-gray-600">Ricordami</span>
             </label>
-            <Link href="/recupera-password" className="text-sm text-[#dc2743] hover:underline font-medium">
+            <Link href="/recupera-password" className="text-sm text-[#E4405F] hover:underline font-medium">
               Password dimenticata?
             </Link>
           </div>
@@ -141,7 +141,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-coral text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
             {isLoading ? 'Accesso in corso...' : 'Accedi'}
@@ -171,7 +171,7 @@ export default function LoginPage() {
 
         <p className="text-center mt-6 text-sm text-gray-500">
           Non hai un account?{' '}
-          <Link href="/register" className="text-[#dc2743] hover:underline font-normal">Registrati</Link>
+          <Link href="/register" className="text-[#E4405F] hover:underline font-normal">Registrati</Link>
         </p>
       </motion.div>
     </AnimatePresence>

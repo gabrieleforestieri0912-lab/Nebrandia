@@ -1,17 +1,18 @@
 import type { Metadata } from 'next'
-import PricingSection from '@/components/PricingSection'
 import HeroSection from '@/components/HeroSection'
-import HowItWorksSection from '@/components/HowItWorksSection'
-import PlatformsSection from '@/components/PlatformsSection'
-import FeaturesSection from '@/components/FeaturesSection'
-import AIChatSection from '@/components/AIChatSection'
+import MethodSection from '@/components/landing/MethodSection'
+import ProductTour from '@/components/landing/ProductTour'
+import AudienceSection from '@/components/landing/AudienceSection'
+import PricingSection from '@/components/PricingSection'
 import FAQSection from '@/components/FAQSection'
+import CtaBand from '@/components/landing/CtaBand'
 import Footer from '@/components/Footer'
 import { faqs } from '@/lib/faq-data'
+import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Nexyflow | Analisi Social Media con AI per Instagram, TikTok e YouTube',
-  description: "Analizza e ottimizza la tua presenza su Instagram, TikTok e YouTube con l'intelligenza artificiale. Ottieni insights, raccomandazioni personalizzate e fai crescere il tuo pubblico.",
+  title: { absolute: `${SITE.name} | ${SITE.tagline}` },
+  description: SITE.description,
   alternates: { canonical: '/' },
 }
 
@@ -21,30 +22,24 @@ const faqJsonLd = {
   mainEntity: faqs.map((faq) => ({
     '@type': 'Question',
     name: faq.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.a,
-    },
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
   })),
 }
 
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <div className="min-h-screen bg-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <main className="nb-page">
         <HeroSection />
-        <AIChatSection />
-        <HowItWorksSection />
-        <PlatformsSection />
-        <FeaturesSection />
+        <ProductTour />
+        <MethodSection />
+        <AudienceSection />
         <PricingSection />
         <FAQSection />
-        <Footer />
-      </div>
+        <CtaBand />
+      </main>
+      <Footer />
     </>
   )
 }

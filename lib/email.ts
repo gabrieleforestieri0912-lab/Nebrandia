@@ -1,6 +1,6 @@
 import { getResend } from '@/lib/clients'
 
-const from = 'Nexyflow <onboarding@resend.dev>'
+const from = 'Nebrandia <onboarding@resend.dev>'
 
 export async function sendWelcomeEmail(name: string, email: string) {
   const resend = getResend()
@@ -9,20 +9,20 @@ export async function sendWelcomeEmail(name: string, email: string) {
     await resend.emails.send({
       from,
       to: email,
-      subject: 'Benvenuto su Nexyflow! 🚀',
+      subject: 'Benvenuto su Nebrandia',
       html: `
         <div style="font-family: -apple-system, sans-serif; max-width: 600px; margin: 0 auto;">
-          <div style="background: linear-gradient(135deg, #dc2743, #f97316); padding: 40px 24px; text-align: center; border-radius: 16px 16px 0 0;">
-            <h1 style="color: white; margin: 0; font-size: 28px;">Benvenuto su Nexyflow!</h1>
+          <div style="background: #17142B; padding: 40px 24px; text-align: center; border-radius: 16px 16px 0 0;">
+            <h1 style="color: white; margin: 0; font-size: 28px;">Benvenuto su Nebrandia!</h1>
           </div>
           <div style="background: #ffffff; padding: 32px 24px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 16px 16px;">
             <p style="color: #374151; font-size: 16px; line-height: 1.6;">Ciao <strong>${name}</strong>,</p>
             <p style="color: #374151; font-size: 16px; line-height: 1.6;">
-              Grazie per esserti registrato su Nexyflow! Siamo entusiasti di aiutarti a far crescere la tua presenza sui social media con l'intelligenza artificiale.
+              Grazie per esserti registrato su Nebrandia! Siamo entusiasti di aiutarti a far crescere la tua presenza sui social media con l'intelligenza artificiale.
             </p>
             <div style="margin: 32px 0;">
               <a href="${process.env.NEXT_PUBLIC_APP_URL}/dashboard" 
-                 style="background: linear-gradient(135deg, #dc2743, #f97316); color: white; padding: 14px 32px; text-decoration: none; border-radius: 12px; font-weight: 600; display: inline-block;">
+                 style="background: #17142B; color: white; padding: 14px 32px; text-decoration: none; border-radius: 12px; font-weight: 600; display: inline-block;">
                 Vai alla Dashboard
               </a>
             </div>
@@ -37,7 +37,7 @@ export async function sendWelcomeEmail(name: string, email: string) {
             </div>
           </div>
           <div style="text-align: center; padding: 24px; color: #9ca3af; font-size: 12px;">
-            <p>© 2026 Nexyflow. Tutti i diritti riservati.</p>
+            <p>© 2026 Nebrandia. Tutti i diritti riservati.</p>
           </div>
         </div>
       `,
@@ -54,10 +54,10 @@ export async function sendWeeklyReport(name: string, email: string, stats: { fol
     await resend.emails.send({
       from,
       to: email,
-      subject: 'Il tuo report settimanale Nexyflow 📊',
+      subject: 'Il tuo report settimanale Nebrandia 📊',
       html: `
         <div style="font-family: -apple-system, sans-serif; max-width: 600px; margin: 0 auto;">
-          <div style="background: linear-gradient(135deg, #dc2743, #f97316); padding: 40px 24px; text-align: center; border-radius: 16px 16px 0 0;">
+          <div style="background: #17142B; padding: 40px 24px; text-align: center; border-radius: 16px 16px 0 0;">
             <h1 style="color: white; margin: 0; font-size: 24px;">Report Settimanale</h1>
             <p style="color: rgba(255,255,255,0.8); margin-top: 8px;">Ciao ${name}, ecco il riepilogo della tua settimana</p>
           </div>
@@ -89,7 +89,7 @@ export async function sendWeeklyReport(name: string, email: string, stats: { fol
             </table>
             <div style="margin-top: 32px; text-align: center;">
               <a href="${process.env.NEXT_PUBLIC_APP_URL}/dashboard/analytics" 
-                 style="background: linear-gradient(135deg, #dc2743, #f97316); color: white; padding: 14px 32px; text-decoration: none; border-radius: 12px; font-weight: 600; display: inline-block;">
+                 style="background: #17142B; color: white; padding: 14px 32px; text-decoration: none; border-radius: 12px; font-weight: 600; display: inline-block;">
                 Vedi analisi complete
               </a>
             </div>

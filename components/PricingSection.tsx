@@ -1,56 +1,49 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Sparkles, ArrowRight, Loader2 } from "lucide-react";
+import { Check, ArrowRight, Loader2 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
 
 const plans = [
   {
     name: "Free",
     price: "0",
-    description: "Perfetto per iniziare",
+    description: "Per definire il tuo brand e iniziare a pubblicare con costanza.",
     features: [
-      "3 query AI al giorno",
-      "Analisi di base",
-      "1 piattaforma social",
-      "Statistiche essenziali",
-      "Accesso dashboard",
-      "Report settimanali",
-      "Community support",
+      "Brand kit completo",
+      "Calendario editoriale",
+      "3 richieste AI al giorno",
+      "1 piattaforma collegata",
+      "Report settimanale",
     ],
     planId: "free",
   },
   {
     name: "Pro",
     price: "9.99",
-    description: "Per creator in crescita",
+    description: "Per chi pubblica ogni settimana e vuole crescere con metodo.",
     features: [
-      "Query AI illimitate",
-      "Analisi avanzate dettagliate",
-      "2 piattaforme social",
-      "Content Generator AI",
-      "Strategie personalizzate AI",
-      "Piano editoriale automatico",
-      "Supporto prioritario via chat",
-      "Export dati in CSV/PDF",
+      "Tutto il piano Free",
+      "Richieste AI illimitate",
+      "2 piattaforme collegate",
+      "Studio AI: hook, caption e script",
+      "Piano editoriale generato dall’AI",
+      "Strategia aggiornata ogni settimana",
+      "Export CSV",
     ],
     planId: "pro",
   },
   {
     name: "Business",
     price: "19.99",
-    description: "Per piccoli team e freelancer",
+    description: "Per freelance e piccoli team che gestiscono più profili.",
     features: [
-      "Tutto del piano Pro",
-      "Tutte le piattaforme social",
+      "Tutto il piano Pro",
+      "Tutte le piattaforme",
       "Fino a 3 membri del team",
-      "Analisi competitor avanzata",
-      "Report personalizzati white-label",
-      "Priorità alta in coda AI",
-      "Export dati in CSV/PDF/Excel",
-      "Supporto prioritario via chat",
+      "Analisi dei competitor",
+      "Report personalizzati",
       "Onboarding dedicato",
     ],
     planId: "business",
@@ -58,16 +51,14 @@ const plans = [
   {
     name: "Enterprise",
     price: "29.99",
-    description: "Per agenzie e team",
+    description: "Per agenzie che curano il brand di più persone.",
     features: [
-      "Tutto del piano Business",
-      "API access dedicato",
-      "Team collaboration illimitata",
-      "Export dati avanzati",
+      "Tutto il piano Business",
+      "Membri del team illimitati",
+      "Accesso API",
       "Account manager dedicato",
-      "Formazione personalizzata",
-      "SLA garantito",
-      "Integrazioni custom",
+      "Formazione per il team",
+      "Integrazioni su misura",
     ],
     planId: "enterprise",
   },
@@ -114,127 +105,78 @@ export default function PricingSection() {
   }
 
   return (
-    <section className="glass-section py-24 px-4 overflow-hidden" id="pricing">
-      {/* Ambient background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#dc2743]/5 to-transparent pointer-events-none" />
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#dc2743]/5 blur-[150px] rounded-full pointer-events-none" />
-      
-      <div className="max-w-[90rem] mx-auto relative">
-        <div className="text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#dc2743]/10 to-[#f09433]/10 border border-[#dc2743]/20 text-[#dc2743] text-sm font-normal mb-4"
-          >
-            <Sparkles size={16} />
-            Prezzi
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-normal text-gray-900 mb-4"
-          >
-            Scegli il piano{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#dc2743] via-[#f09433] to-[#bc1888]">
-              giusto per te
-            </span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-gray-600 text-lg max-w-2xl mx-auto"
-          >
-            Inizia gratis e passa a un piano premium quando sei pronto a
-            crescere.
-          </motion.p>
+    <section id="pricing" className="nb-section scroll-mt-16">
+      <div className="nb-container">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h2 className="nb-h2 lg:col-span-7">Prezzi semplici, senza vincoli.</h2>
+          <p className="text-slate leading-relaxed lg:col-span-5">
+            Parti gratis, passa a un piano a pagamento quando pubblichi con regolarità. Disdici quando vuoi dalle
+            impostazioni. Tutti i prezzi sono mensili.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 max-w-[90rem] mx-auto">
-          {plans.map((plan, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className={`relative group rounded-3xl p-6 lg:p-8 transition-all duration-300 ${
-                plan.planId === "pro"
-                  ? "glass-panel border-2 border-[#dc2743]/30 scale-105"
-                  : "glass-panel hover:scale-[1.02]"
-              }`}
-            >
-              {/* Popular badge for Pro plan */}
-              {plan.planId === "pro" && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                  <div className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#dc2743] via-[#f09433] to-[#bc1888] text-white text-xs font-medium uppercase tracking-wider shadow-lg">
-                    Più Popolare
-                  </div>
-                </div>
-              )}
-              
-               {plan.planId === "pro" && (
-                <div className="absolute inset-0 bg-gradient-to-br from-[#dc2743]/10 via-[#f09433]/5 to-[#bc1888]/10 rounded-3xl blur-lg -z-10 opacity-30" />
-              )}
-
-              <h3 className={`text-2xl font-normal mb-2 ${
-                plan.planId === "pro" ? "text-gray-900" : "text-gray-900"
-              }`}>
-                {plan.name}
-              </h3>
-              <p className="text-gray-500 text-sm mb-6">{plan.description}</p>
-              <div className="mb-6">
-                <span className={`text-5xl font-bold tracking-tight ${
-                  plan.planId === "pro" ? "text-transparent bg-clip-text bg-gradient-to-r from-[#dc2743] to-[#f09433]" : "text-gray-900"
-                }`}>
-                  €{plan.price}
-                </span>
-                <span className="text-gray-500 text-sm ml-1">/mese</span>
-              </div>
-              <ul className="space-y-4 mb-8">
-                {plan.features.map((feature, fIndex) => (
-                  <li
-                    key={fIndex}
-                    className="flex items-center gap-3 text-gray-600"
-                  >
-                    <div className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 bg-green-500/10">
-                      <Check size={12} className="text-green-500" />
-                    </div>
-                    <span className="text-sm">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-              <motion.button
-                onClick={() => handleCheckout(plan.planId)}
-                disabled={loading === plan.planId}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className={`w-full py-3.5 rounded-xl font-medium transition-all flex items-center justify-center gap-2 ${
-                  plan.planId === "pro"
-                    ? "bg-gradient-to-r from-[#dc2743] via-[#f09433] to-[#bc1888] text-white shadow-lg shadow-[#dc2743]/25 hover:shadow-xl hover:shadow-[#dc2743]/30"
-                    : "bg-gray-900 text-white hover:bg-gray-800"
-                } disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100`}
+        <div className="mt-14 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line md:grid-cols-2 xl:grid-cols-4">
+          {plans.map((plan) => {
+            const featured = plan.planId === "pro";
+            const isCurrent = user?.plan === plan.planId;
+            return (
+              <div
+                key={plan.planId}
+                className={`group relative flex flex-col p-7 lg:p-8 transition-colors duration-300 ${
+                  featured ? "bg-ink text-mist" : "bg-paper hover:bg-[#FAFAFD]"
+                }`}
               >
-                {loading === plan.planId ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Caricamento...
-                  </>
-                ) : user?.plan === plan.planId ? (
-                  "Piano Attuale"
-                ) : (
-                  <>
-                    {plan.planId === "free" ? "Inizia Gratis" : "Inizia Ora"}
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </motion.button>
-            </motion.div>
-          ))}
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-2xl font-bold tracking-tight">{plan.name}</h3>
+                  {featured && (
+                    <span className="rounded-md bg-coral px-2 py-1 text-xs font-medium text-white">Il più scelto</span>
+                  )}
+                </div>
+                <p className={`mt-2 min-h-[3rem] text-sm leading-relaxed ${featured ? "text-mist/65" : "text-slate"}`}>
+                  {plan.description}
+                </p>
+                <p className="mt-7 flex items-baseline gap-1">
+                  <span className="font-display text-5xl font-bold tracking-[-0.04em]">
+                    {plan.price.replace(".", ",")}€
+                  </span>
+                  <span className={`text-sm ${featured ? "text-mist/60" : "text-slate"}`}>/mese</span>
+                </p>
+
+                <button
+                  onClick={() => handleCheckout(plan.planId)}
+                  disabled={loading === plan.planId || isCurrent}
+                  className={`nb-btn mt-7 w-full disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 ${
+                    featured ? "nb-btn--primary" : "nb-btn--ghost"
+                  }`}
+                >
+                  {loading === plan.planId ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Reindirizzamento…
+                    </>
+                  ) : isCurrent ? (
+                    "Il tuo piano"
+                  ) : plan.planId === "free" ? (
+                    "Inizia gratis"
+                  ) : (
+                    <>
+                      Passa a {plan.name}
+                      <ArrowRight className="nb-btn__icon h-4 w-4" />
+                    </>
+                  )}
+                </button>
+
+                <ul className={`mt-8 space-y-3 border-t pt-7 ${featured ? "border-white/10" : "border-line"}`}>
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3 text-sm">
+                      <Check size={16} className={`mt-0.5 shrink-0 ${featured ? "text-wisteria" : "text-coral"}`} />
+                      <span className={featured ? "text-mist/85" : ""}>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

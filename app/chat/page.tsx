@@ -14,7 +14,7 @@ import ChatInput from '@/components/chat/ChatInput'
 import DeleteConfirmModal from '@/components/chat/DeleteConfirmModal'
 import ChatTour, { hasTourCompleted, ReplayTourButton } from '@/components/chat/ChatTour'
 
-const STORAGE_KEY = 'nexyflow_chats'
+const STORAGE_KEY = 'nebrandia_chats'
 
 interface ChatMessage {
   role: 'user' | 'assistant'
@@ -34,7 +34,15 @@ interface Chat {
 
 function loadChats(): Chat[] {
   if (typeof window === 'undefined') return []
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]') } catch { return [] }
+  try {
+    // Migrate chats saved under the pre-rebrand key (Nexyflow → Nebrandia)
+    const legacy = localStorage.getItem('nexyflow_chats')
+    if (legacy && !localStorage.getItem(STORAGE_KEY)) {
+      localStorage.setItem(STORAGE_KEY, legacy)
+      localStorage.removeItem('nexyflow_chats')
+    }
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
+  } catch { return [] }
 }
 
 function saveChats(chats: Chat[]) {
@@ -312,7 +320,7 @@ export default function ChatPage() {
           {messages.length === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center px-4">
               <div className="text-center mb-10">
-                <h2 className="text-3xl font-normal bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] bg-clip-text text-transparent">{t('chat.subtitle')}</h2>
+                <h2 className="text-3xl font-normal bg-coral bg-clip-text text-transparent">{t('chat.subtitle')}</h2>
               </div>
               <div className="w-full max-w-3xl">
                 <ChatInput value={input} isLoading={isLoading} messageQueue={messageQueue} attachedFile={attachedFile}
@@ -330,7 +338,7 @@ export default function ChatPage() {
                   const IconComp = tip.icon
                   return (
                     <button key={i} onClick={() => sendMessage(tip.text)}
-                      className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-600 text-sm font-medium hover:text-[#dc2743] hover:border-[#dc2743] hover:shadow-sm transition-all">
+                      className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-600 text-sm font-medium hover:text-[#E4405F] hover:border-[#E4405F] hover:shadow-sm transition-all">
                       <IconComp size={16} /><span className="truncate">{tip.text}</span>
                     </button>
                   )
@@ -351,7 +359,7 @@ export default function ChatPage() {
                   {isLoading && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-4">
                       <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center overflow-hidden p-1">
-                        <img src="/nexyflow.png" alt="AI" className="w-full h-full object-contain" />
+                        <img src="/nebrandia.svg" alt="AI" className="w-full h-full object-contain" />
                       </div>
                       <div className="bg-white border border-gray-200 rounded-2xl p-4">
                         <div className="flex gap-1">

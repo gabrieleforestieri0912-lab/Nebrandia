@@ -23,7 +23,7 @@ interface AnalyticsData {
 const DAYS = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom']
 
 const platformConfig = {
-  instagram: { name: 'Instagram', icon: InstagramIcon, gradient: 'from-[#f09433] via-[#dc2743] to-[#bc1888]', color: '#dc2743', bg: 'bg-pink-500/10' },
+  instagram: { name: 'Instagram', icon: InstagramIcon, gradient: 'from-[#B9AEF2] via-[#E4405F] to-[#C42A4A]', color: '#E4405F', bg: 'bg-pink-500/10' },
   tiktok: { name: 'TikTok', icon: TiktokIcon, gradient: 'from-zinc-900 to-black', color: '#69C9D0', bg: 'bg-cyan-500/10' },
   youtube: { name: 'YouTube', icon: YoutubeIcon, gradient: 'from-red-600 to-red-800', color: '#FF0000', bg: 'bg-red-500/10' },
 }
@@ -60,7 +60,7 @@ export default function AnalyticsPage() {
     const line = (cells: any[]) => cells.map(esc).join(';')
     const rows: any[][] = []
 
-    rows.push(['Nexyflow Analytics'])
+    rows.push(['Nebrandia Analytics'])
     rows.push(['Generato il', new Date().toLocaleString('it-IT')])
     rows.push([])
 
@@ -117,7 +117,7 @@ export default function AnalyticsPage() {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `nexyflow-analytics-${new Date().toISOString().split('T')[0]}.csv`
+    a.download = `nebrandia-analytics-${new Date().toISOString().split('T')[0]}.csv`
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
@@ -176,7 +176,7 @@ export default function AnalyticsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-[#dc2743]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#E4405F]" />
       </div>
     )
   }
@@ -226,7 +226,7 @@ export default function AnalyticsPage() {
                 onClick={() => setChartMode('followers')}
                 className={`px-4 py-2 rounded-lg text-xs font-normal tracking-wide uppercase transition-all ${
                   chartMode === 'followers'
-                    ? 'bg-gradient-to-r from-[#f09433] to-[#dc2743] text-white shadow'
+                    ? 'bg-gradient-to-r from-coral to-coral-deep text-white shadow'
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
@@ -236,7 +236,7 @@ export default function AnalyticsPage() {
                 onClick={() => setChartMode('views')}
                 className={`px-4 py-2 rounded-lg text-xs font-normal tracking-wide uppercase transition-all ${
                   chartMode === 'views'
-                    ? 'bg-gradient-to-r from-[#dc2743] to-[#bc1888] text-white shadow'
+                    ? 'bg-gradient-to-r from-[#E4405F] to-[#C42A4A] text-white shadow'
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
@@ -388,7 +388,7 @@ export default function AnalyticsPage() {
         {/* Platform navigation */}
         <div>
           <h2 className="text-lg font-normal text-white mb-4 flex items-center gap-2">
-            <Flame className="w-4 h-4 text-[#dc2743]" />
+            <Flame className="w-4 h-4 text-[#E4405F]" />
             Analisi per Piattaforma
           </h2>
           <div className="grid md:grid-cols-3 gap-4">

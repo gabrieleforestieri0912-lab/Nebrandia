@@ -23,6 +23,8 @@ const CRUMBS: Record<string, string> = {
   '/dashboard/analytics/tiktok': 'Analytics TikTok',
   '/dashboard/analytics/youtube': 'Analytics YouTube',
   '/dashboard/strategy': 'Strategia',
+  '/dashboard/brand': 'Brand kit',
+  '/dashboard/calendar': 'Calendario editoriale',
   '/dashboard/connect': 'Connetti',
   '/dashboard/analyze': 'Analizza Profilo',
   '/dashboard/auto-content': 'Piano Editoriale AI',

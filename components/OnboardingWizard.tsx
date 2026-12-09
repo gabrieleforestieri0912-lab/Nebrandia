@@ -2,36 +2,36 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Check, BarChart3, Link2, Zap, Bot } from 'lucide-react'
+import { ArrowRight, Check, Link2, Bot, Fingerprint, CalendarDays } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { trackGAEvent } from '@/components/GAProvider'
 
 const steps = [
   {
     icon: Bot,
-    title: 'Benvenuto su Nexyflow!',
-    description: 'La piattaforma AI che analizza i tuoi social media e ti aiuta a crescere più velocemente.',
+    title: 'Benvenuto su Nebrandia',
+    description: 'In quattro passaggi trasformi quello che sai fare in un personal brand riconoscibile: definisci, pianifica, scrivi, misura.',
+  },
+  {
+    icon: Fingerprint,
+    title: 'Compila il brand kit',
+    description: 'Posizionamento, tono di voce e pilastri di contenuto. Dieci minuti, e tutti gli strumenti sapranno chi sei.',
+    action: 'Apri il brand kit',
+    href: '/dashboard/brand',
+  },
+  {
+    icon: CalendarDays,
+    title: 'Pianifica la prima settimana',
+    description: 'Aggiungi tre contenuti al calendario editoriale, uno per pilastro. Le idee senza data vanno nell’archivio.',
+    action: 'Apri il calendario',
+    href: '/dashboard/calendar',
   },
   {
     icon: Link2,
-    title: 'Connetti i tuoi Profili',
-    description: 'Collega Instagram, TikTok e YouTube per iniziare a monitorare le tue performance in tempo reale.',
-    action: 'Vai a Connetti',
+    title: 'Collega i tuoi profili',
+    description: 'Instagram, TikTok e YouTube: così vedi quali pilastri fanno crescere il pubblico e ricevi una strategia ogni settimana.',
+    action: 'Collega un profilo',
     href: '/dashboard/connect',
-  },
-  {
-    icon: BarChart3,
-    title: 'Analizza i tuoi Dati',
-    description: 'Scopri metriche dettagliate, engagement e trend di crescita con grafici interattivi.',
-    action: 'Vai alla Dashboard',
-    href: '/dashboard',
-  },
-  {
-    icon: Zap,
-    title: 'Pronto per Crescere!',
-    description: 'Usa la chat AI per strategie personalizzate e il content generator per creare post virali.',
-    action: 'Inizia!',
-    href: '/dashboard',
   },
 ]
 
@@ -71,7 +71,7 @@ export default function OnboardingWizard() {
           transition={{ duration: 0.3 }}
           className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl text-center"
         >
-          <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#f09433]/20 via-[#dc2743]/20 to-[#bc1888]/20 flex items-center justify-center mx-auto mb-6">
+          <div className="w-20 h-20 rounded-2xl bg-coral/10 flex items-center justify-center mx-auto mb-6">
             <current.icon size={36} className="text-red-500" />
           </div>
 
@@ -83,7 +83,7 @@ export default function OnboardingWizard() {
               <div
                 key={i}
                 className={`h-2 rounded-full transition-all duration-300 ${
-                  i === step ? 'w-8 bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888]' : 'w-2 bg-gray-200'
+                  i === step ? 'w-8 bg-coral' : 'w-2 bg-gray-200'
                 }`}
               />
             ))}
@@ -98,7 +98,7 @@ export default function OnboardingWizard() {
             </button>
             <button
               onClick={handleNext}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium text-sm hover:shadow-lg hover:shadow-red-500/25 transition-all"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-coral text-white font-medium text-sm hover:shadow-lg hover:shadow-red-500/25 transition-all"
             >
               {step < steps.length - 1 ? (
                 <>Avanti <ArrowRight size={16} /></>

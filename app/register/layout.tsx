@@ -1,6 +1,6 @@
 export const metadata = {
   title: 'Register',
-  description: 'Create your free Nexyflow account and start growing your social media with AI-powered analytics.',
+  description: 'Crea il tuo account Nebrandia gratuito e costruisci il tuo personal brand con metodo.',
   robots: { index: false, follow: false },
 }
 

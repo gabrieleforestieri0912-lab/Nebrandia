@@ -3,10 +3,10 @@ import IntegrationsPage from './IntegrationsPage'
 
 export const metadata: Metadata = {
   title: 'Integrazioni',
-  description: 'Connetti Instagram, TikTok e YouTube a Nexyflow e ottieni analisi AI sui tuoi profili social.',
+  description: 'Connetti Instagram, TikTok e YouTube a Nebrandia e ottieni analisi AI sui tuoi profili social.',
   openGraph: {
-    title: 'Integrazioni | Nexyflow',
-    description: 'Connetti Instagram, TikTok e YouTube a Nexyflow.',
+    title: 'Integrazioni | Nebrandia',
+    description: 'Connetti Instagram, TikTok e YouTube a Nebrandia.',
   },
 }
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { Search, LayoutDashboard, BarChart3, Lightbulb, FileText, Link2, Sparkles, Settings, Command } from 'lucide-react'
+import { Search, LayoutDashboard, BarChart3, Lightbulb, FileText, Link2, Sparkles, Settings, Command, Fingerprint, CalendarDays } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 
 interface Action {
@@ -14,6 +14,8 @@ interface Action {
 
 const actions: Action[] = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, href: '/dashboard', category: 'Navigazione' },
+  { id: 'brand', label: 'Brand kit', icon: Fingerprint, href: '/dashboard/brand', category: 'Navigazione' },
+  { id: 'calendar', label: 'Calendario editoriale', icon: CalendarDays, href: '/dashboard/calendar', category: 'Navigazione' },
   { id: 'analytics', label: 'Analytics', icon: BarChart3, href: '/dashboard/analytics', category: 'Navigazione' },
   { id: 'strategy', label: 'Strategia', icon: Lightbulb, href: '/dashboard/strategy', category: 'Navigazione' },
   { id: 'content', label: 'Content Generator', icon: FileText, href: '/dashboard/tools/content-generator', category: 'Navigazione' },

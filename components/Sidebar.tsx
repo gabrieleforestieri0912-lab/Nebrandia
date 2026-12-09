@@ -5,27 +5,46 @@ import { usePathname } from 'next/navigation'
 import { useAuth } from '@/context/AuthContext'
 import {
   LayoutDashboard, BarChart3, Lightbulb, FileText,
-  Link2, Sparkles, Settings, CreditCard, Cpu, Calendar
+  Link2, Sparkles, Settings, CreditCard, Calendar, Fingerprint, CalendarDays
 } from 'lucide-react'
 import Image from 'next/image'
+import { BrandMark } from '@/components/brand/Logo'
 
-const mainNav = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, color: '#dc2743' },
-  { href: '/dashboard/analytics', label: 'Analytics', icon: BarChart3, color: '#8b5cf6' },
-  { href: '/dashboard/strategy', label: 'Strategia', icon: Lightbulb, color: '#f09433' },
-  { href: '/dashboard/connect', label: 'Connetti', icon: Link2, color: '#06b6d4' },
+const brandNav = [
+  { href: '/dashboard', label: 'Panoramica', icon: LayoutDashboard, color: '#E4405F' },
+  { href: '/dashboard/brand', label: 'Brand kit', icon: Fingerprint, color: '#E4405F' },
+  { href: '/dashboard/calendar', label: 'Calendario', icon: CalendarDays, color: '#B9AEF2' },
 ]
 
 const aiNav = [
-  { href: '/dashboard/analyze', label: 'Analizza Profilo', icon: Sparkles, color: '#dc2743' },
-  { href: '/dashboard/auto-content', label: 'Piano Editoriale AI', icon: Calendar, color: '#22c55e' },
-  { href: '/dashboard/tools/content-generator', label: 'Content Generator', icon: FileText, color: '#f09433' },
+  { href: '/dashboard/tools/content-generator', label: 'Studio AI', icon: FileText, color: '#B9AEF2' },
+  { href: '/dashboard/auto-content', label: 'Piano editoriale AI', icon: Calendar, color: '#B9AEF2' },
+  { href: '/dashboard/analyze', label: 'Analizza profilo', icon: Sparkles, color: '#E4405F' },
+]
+
+const growthNav = [
+  { href: '/dashboard/analytics', label: 'Analytics', icon: BarChart3, color: '#B9AEF2' },
+  { href: '/dashboard/strategy', label: 'Strategia', icon: Lightbulb, color: '#E4405F' },
+  { href: '/dashboard/connect', label: 'Profili collegati', icon: Link2, color: '#B9AEF2' },
 ]
 
 const bottomNav = [
-  { href: '/pricing', label: 'Piani & Prezzi', icon: CreditCard, color: '#8b5cf6' },
-  { href: '/settings', label: 'Impostazioni', icon: Settings, color: '#6b7280' },
+  { href: '/pricing', label: 'Piani e prezzi', icon: CreditCard, color: '#B9AEF2' },
+  { href: '/settings', label: 'Impostazioni', icon: Settings, color: '#B9AEF2' },
 ]
+
+function Group({ title, items, pathname }: { title: string; items: typeof brandNav; pathname: string }) {
+  return (
+    <div className="pt-4 first:pt-0">
+      <p className="px-3 pb-2 text-xs text-white/35">{title}</p>
+      <div className="space-y-0.5">
+        {items.map((item) => (
+          <NavItem key={item.href} {...item} isActive={pathname === item.href} />
+        ))}
+      </div>
+    </div>
+  )
+}
 
 function NavItem({ href, label, icon: Icon, color, isActive }: {
   href: string; label: string; icon: any; color: string; isActive: boolean
@@ -33,28 +52,23 @@ function NavItem({ href, label, icon: Icon, color, isActive }: {
   return (
     <Link
       href={href}
-      className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-normal transition-all duration-200 relative overflow-hidden ${
+      className={`group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-normal transition-all duration-200 relative overflow-hidden ${
         isActive
-          ? 'bg-[rgba(220,39,67,0.15)] border border-[rgba(220,39,67,0.25)] text-red-400 shadow-[inset_3px_0_0_#dc2743]'
-          : 'text-gray-400 hover:text-white hover:bg-white/5'
+          ? 'bg-white/[0.08] text-white'
+          : 'text-white/55 hover:text-white hover:bg-white/[0.04] hover:translate-x-0.5'
       }`}
     >
       {/* Left accent bar for active */}
       {isActive && (
-        <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-r-full bg-red-400" />
+        <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full bg-[#E4405F]" />
       )}
       <span
-        className={`flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-200 flex-shrink-0 ${
-          isActive
-            ? 'bg-white/10'
-            : 'bg-white/5 group-hover:bg-white/10'
-        }`}
-        style={isActive ? { boxShadow: `0 0 12px ${color}40` } : {}}
+        className="flex items-center justify-center w-7 h-7 rounded-lg transition-all duration-200 flex-shrink-0"
       >
         <Icon
           size={16}
           style={{ color: isActive ? color : undefined }}
-          className={isActive ? '' : 'text-gray-500 group-hover:text-gray-300 transition-colors'}
+          className={isActive ? '' : 'text-white/40 group-hover:text-white/80 transition-colors'}
         />
       </span>
       <span className={isActive ? 'text-white' : ''}>{label}</span>
@@ -67,14 +81,12 @@ export default function Sidebar() {
   const { user } = useAuth()
 
   return (
-    <aside className="hidden lg:flex flex-col w-64 h-screen fixed left-0 top-0 z-40 bg-gradient-to-b from-[#0d0d1a] to-[#12060e] border-r border-white/[0.07] shadow-[4px_0_24px_rgba(0,0,0,0.3)]">
+    <aside className="hidden lg:flex flex-col w-64 h-screen fixed left-0 top-0 z-40 bg-[#17142B] border-r border-white/[0.06]">
       {/* Logo */}
       <div className="p-5 pb-4 border-b border-white/5">
         <Link href="/dashboard" className="flex items-center gap-3">
-          <div className="relative w-8 h-8 rounded-xl overflow-hidden ring-1 ring-white/10 shadow-lg">
-            <Image src="/nexyflow.png" alt="Nexyflow Logo" fill className="object-cover" />
-          </div>
-          <span className="text-white font-normal text-xl tracking-tight">Nexyflow</span>
+          <BrandMark size={30} className="ring-1 ring-white/10 rounded-[10px]" />
+          <span className="font-display text-white font-bold text-xl tracking-[-0.04em]">Nebrandia</span>
         </Link>
       </div>
 
@@ -91,16 +103,16 @@ export default function Sidebar() {
                 className="rounded-full ring-1 ring-white/20 object-cover flex-shrink-0"
               />
             ) : (
-              <div className="w-[34px] h-[34px] rounded-full bg-gradient-to-br from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white text-sm font-normal flex-shrink-0 ring-1 ring-white/10">
+              <div className="w-[34px] h-[34px] rounded-full bg-[#B9AEF2] text-[#17142B] flex items-center justify-center text-white text-sm font-normal flex-shrink-0 ring-1 ring-white/10">
                 {user.name?.charAt(0)?.toUpperCase() || 'U'}
               </div>
             )}
             <div className="flex-1 min-w-0">
               <p className="text-white text-sm font-normal truncate leading-tight">{user.name}</p>
-              <span className={`text-[10px] font-normal uppercase tracking-widest px-1.5 py-0.5 rounded-md ${
+              <span className={`text-[11px] font-normal capitalize px-1.5 py-0.5 rounded-md ${
                 user.plan === 'pro' || user.plan === 'business' || user.plan === 'enterprise'
-                  ? 'bg-gradient-to-r from-[#f09433] to-[#dc2743] text-white'
-                  : 'bg-white/10 text-gray-400'
+                  ? 'bg-[#E4405F] text-white'
+                  : 'bg-white/10 text-white/60'
               }`}>
                 {user.plan || 'Free'}
               </span>
@@ -110,39 +122,10 @@ export default function Sidebar() {
       )}
 
       {/* Main nav */}
-      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto sidebar-scrollbar">
-        {mainNav.map((item) => (
-          <NavItem
-            key={item.href}
-            href={item.href}
-            label={item.label}
-            icon={item.icon}
-            color={item.color}
-            isActive={pathname === item.href}
-          />
-        ))}
-
-        {/* AI Tools separator */}
-        <div className="pt-4 pb-2 px-3">
-          <div className="flex items-center gap-2">
-            <Cpu size={11} className="text-red-400/70" />
-            <span className="text-[10px] font-normal uppercase tracking-[0.15em] text-gray-600">
-              Strumenti AI
-            </span>
-            <div className="flex-1 h-px bg-white/5" />
-          </div>
-        </div>
-
-        {aiNav.map((item) => (
-          <NavItem
-            key={item.href}
-            href={item.href}
-            label={item.label}
-            icon={item.icon}
-            color={item.color}
-            isActive={pathname === item.href}
-          />
-        ))}
+      <nav className="flex-1 px-3 py-4 overflow-y-auto sidebar-scrollbar">
+        <Group title="Brand" items={brandNav} pathname={pathname} />
+        <Group title="Crea" items={aiNav} pathname={pathname} />
+        <Group title="Cresci" items={growthNav} pathname={pathname} />
       </nav>
 
       {/* Bottom nav */}

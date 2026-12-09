@@ -43,10 +43,10 @@ export default function RegisterPage() {
         transition={{ duration: 0.3 }}
       >
         <div className="flex justify-center mb-6">
-          <img src="/nexyflow.png" alt="Nexyflow" className="w-14 h-14 object-contain" />
+          <img src="/nebrandia.svg" alt="Nebrandia" className="w-14 h-14 object-contain" />
         </div>
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-normal text-gray-900 mb-2">Crea il tuo account</h1>
+          <h1 className="font-display text-3xl font-bold tracking-tight text-ink mb-2">Crea il tuo account</h1>
           <p className="text-gray-500">Inizia a far crescere i tuoi social con l&apos;AI</p>
         </div>
 
@@ -87,7 +87,7 @@ export default function RegisterPage() {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Il tuo nome"
                 required
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all text-sm"
+                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all text-sm"
               />
             </div>
           </div>
@@ -102,7 +102,7 @@ export default function RegisterPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nome@esempio.com"
                 required
-                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all text-sm"
+                className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all text-sm"
               />
             </div>
           </div>
@@ -118,7 +118,7 @@ export default function RegisterPage() {
                 placeholder="Almeno 6 caratteri"
                 minLength={6}
                 required
-                className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all text-sm"
+                className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all text-sm"
               />
               <button
                 type="button"
@@ -131,19 +131,19 @@ export default function RegisterPage() {
           </div>
 
           <label className="flex items-start gap-2 cursor-pointer">
-            <input type="checkbox" required className="w-4 h-4 rounded border-gray-300 text-[#dc2743] focus:ring-[#dc2743] mt-0.5" />
+            <input type="checkbox" required className="w-4 h-4 rounded border-gray-300 text-[#E4405F] focus:ring-[#E4405F] mt-0.5" />
             <span className="text-sm text-gray-600">
               Accetto i{' '}
-              <Link href="/terms" className="text-[#dc2743] hover:underline">Termini di Servizio</Link>
+              <Link href="/terms" className="text-[#E4405F] hover:underline">Termini di Servizio</Link>
               {' '}e la{' '}
-              <Link href="/privacy" className="text-[#dc2743] hover:underline">Privacy Policy</Link>
+              <Link href="/privacy" className="text-[#E4405F] hover:underline">Privacy Policy</Link>
             </span>
           </label>
 
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-coral text-white font-medium hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
             {isLoading ? 'Creazione in corso...' : 'Crea Account'}
@@ -152,7 +152,7 @@ export default function RegisterPage() {
 
         <p className="text-center mt-6 text-sm text-gray-500">
           Hai già un account?{' '}
-          <Link href="/login" className="text-[#dc2743] hover:underline font-normal">Accedi</Link>
+          <Link href="/login" className="text-[#E4405F] hover:underline font-normal">Accedi</Link>
         </p>
       </motion.div>
     </AnimatePresence>

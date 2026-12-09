@@ -63,9 +63,9 @@ export default function SettingsPage() {
       <div className="min-h-screen relative overflow-hidden bg-gradient-to-b from-[#faf6ff] via-white to-[#fff5f8] px-4 sm:px-6 lg:px-8 py-24 sm:py-28">
         {/* Ambient background orbs */}
         <div className="fixed inset-0 pointer-events-none z-0">
-          <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-gradient-to-br from-[#f09433]/15 to-[#dc2743]/10 blur-[140px] rounded-full" />
+          <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-gradient-to-br from-[#B9AEF2]/15 to-[#E4405F]/10 blur-[140px] rounded-full" />
           <div className="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-gradient-to-tr from-[#8b5cf6]/15 to-[#69C9D0]/10 blur-[120px] rounded-full" />
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-[#bc1888]/5 blur-[100px] rounded-full" />
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-[#C42A4A]/5 blur-[100px] rounded-full" />
         </div>
 
         <div className="max-w-3xl mx-auto space-y-8 relative z-10">
@@ -77,7 +77,7 @@ export default function SettingsPage() {
         {/* Profilo */}
         <section className="glass-panel rounded-2xl p-6">
           <div className="flex items-center gap-2 mb-6">
-            <User className="w-5 h-5 text-[#dc2743]" />
+            <User className="w-5 h-5 text-[#E4405F]" />
             <h2 className="text-lg font-normal text-gray-900">{t('settings.profileTitle')}</h2>
           </div>
           <div className="space-y-4">
@@ -102,7 +102,7 @@ export default function SettingsPage() {
             <div>
               <label className="block text-xs font-normal uppercase tracking-wider text-gray-500 mb-2">{t('settings.planLabel')}</label>
               <div className="flex items-center gap-2">
-                <span className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white text-xs font-medium uppercase tracking-wider">
+                <span className="px-3.5 py-1.5 rounded-full bg-coral text-white text-xs font-medium uppercase tracking-wider">
                   {user?.plan || 'free'}
                 </span>
               </div>
@@ -113,7 +113,7 @@ export default function SettingsPage() {
         {/* Notifiche */}
         <section className="glass-panel rounded-2xl p-6">
           <div className="flex items-center gap-2 mb-6">
-            <Bell className="w-5 h-5 text-[#dc2743]" />
+            <Bell className="w-5 h-5 text-[#E4405F]" />
             <h2 className="text-lg font-normal text-gray-900">{t('settings.notificationsTitle')}</h2>
           </div>
           <div className="space-y-3">
@@ -122,7 +122,7 @@ export default function SettingsPage() {
               { id: 'push', label: t('settings.aiAlerts'), desc: t('settings.aiAlertsDesc') },
               { id: 'marketing', label: t('settings.productUpdates'), desc: t('settings.productUpdatesDesc') },
             ].map((n) => (
-              <label key={n.id} className="flex items-center justify-between p-3.5 rounded-xl bg-white/40 border border-white/60 hover:border-[#dc2743]/30 transition-colors cursor-pointer select-none">
+              <label key={n.id} className="flex items-center justify-between p-3.5 rounded-xl bg-white/40 border border-white/60 hover:border-[#E4405F]/30 transition-colors cursor-pointer select-none">
                 <div>
                   <p className="font-normal text-gray-800 text-sm">{n.label}</p>
                   <p className="text-xs text-gray-500 mt-0.5">{n.desc}</p>
@@ -131,7 +131,7 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={(notifications as any)[n.id]}
                   onChange={() => setNotifications({ ...notifications, [n.id]: !(notifications as any)[n.id] })}
-                  className="w-5 h-5 rounded border-gray-300 bg-white text-[#dc2743] focus:ring-[#dc2743] focus:ring-offset-0 transition-all cursor-pointer"
+                  className="w-5 h-5 rounded border-gray-300 bg-white text-[#E4405F] focus:ring-[#E4405F] focus:ring-offset-0 transition-all cursor-pointer"
                 />
               </label>
             ))}
@@ -141,7 +141,7 @@ export default function SettingsPage() {
         {/* Lingua */}
         <section className="glass-panel rounded-2xl p-6">
           <div className="flex items-center gap-2 mb-6">
-            <Globe className="w-5 h-5 text-[#dc2743]" />
+            <Globe className="w-5 h-5 text-[#E4405F]" />
             <h2 className="text-lg font-normal text-gray-900">{t('settings.languageTitle')}</h2>
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -151,13 +151,13 @@ export default function SettingsPage() {
                 onClick={() => setLanguage(lang.code as any)}
                 className={`flex items-center gap-3 p-3.5 rounded-xl border transition-all ${
                   language === lang.code
-                    ? 'border-[#dc2743] bg-white text-gray-900 shadow-lg shadow-[#dc2743]/10'
-                    : 'border-white/60 text-gray-500 hover:border-[#dc2743]/30 hover:text-gray-700 bg-white/40'
+                    ? 'border-[#E4405F] bg-white text-gray-900 shadow-lg shadow-[#E4405F]/10'
+                    : 'border-white/60 text-gray-500 hover:border-[#E4405F]/30 hover:text-gray-700 bg-white/40'
                 }`}
               >
                 <span className="text-lg">{lang.flag}</span>
                 <span className="font-normal text-sm">{lang.label}</span>
-                {language === lang.code && <Check className="w-4 h-4 ml-auto text-[#dc2743]" />}
+                {language === lang.code && <Check className="w-4 h-4 ml-auto text-[#E4405F]" />}
               </button>
             ))}
           </div>
@@ -166,12 +166,12 @@ export default function SettingsPage() {
         {/* Sicurezza */}
         <section className="glass-panel rounded-2xl p-6">
           <div className="flex items-center gap-2 mb-6">
-            <Shield className="w-5 h-5 text-[#dc2743]" />
+            <Shield className="w-5 h-5 text-[#E4405F]" />
             <h2 className="text-lg font-normal text-gray-900">{t('settings.securityTitle')}</h2>
           </div>
           <button
             onClick={() => setShowPasswordModal(true)}
-            className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-red-500/10"
+            className="px-6 py-3 rounded-xl bg-coral text-white font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-red-500/10"
           >
             {t('settings.changePassword')}
           </button>
@@ -180,13 +180,13 @@ export default function SettingsPage() {
         {/* Logout */}
         <section className="glass-panel rounded-2xl p-6">
           <div className="flex items-center gap-2 mb-6">
-            <LogOut className="w-5 h-5 text-[#dc2743]" />
+            <LogOut className="w-5 h-5 text-[#E4405F]" />
             <h2 className="text-lg font-normal text-gray-900">{t('settings.logoutTitle')}</h2>
           </div>
           <p className="text-sm text-gray-500 mb-4">{t('settings.logoutDesc')}</p>
           <button
             onClick={() => { setLogoutStep(1); setShowLogoutModal(true) }}
-            className="px-6 py-3 rounded-xl border-2 border-[#dc2743]/40 text-[#dc2743] font-medium text-sm hover:bg-[#dc2743]/5 active:scale-[0.98] transition-all flex items-center gap-2"
+            className="px-6 py-3 rounded-xl border-2 border-[#E4405F]/40 text-[#E4405F] font-medium text-sm hover:bg-[#E4405F]/5 active:scale-[0.98] transition-all flex items-center gap-2"
           >
             <LogOut className="w-4 h-4" />
             {t('settings.logoutButton')}
@@ -211,7 +211,7 @@ export default function SettingsPage() {
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Decorative ambient glow */}
-                <div className="absolute -top-16 -left-16 w-32 h-32 bg-[#dc2743]/10 blur-[45px] rounded-full pointer-events-none" />
+                <div className="absolute -top-16 -left-16 w-32 h-32 bg-[#E4405F]/10 blur-[45px] rounded-full pointer-events-none" />
 
                 <div className="flex items-center justify-between mb-6 relative z-10">
                   <h3 className="text-lg font-normal text-gray-900">{t('settings.passwordModalTitle')}</h3>
@@ -238,7 +238,7 @@ export default function SettingsPage() {
                           onChange={(e) => setPasswordForm({ ...passwordForm, current: e.target.value })}
                           required
                           placeholder={t('settings.currentPasswordPlaceholder')}
-                          className="w-full px-4 pr-10 py-3 rounded-xl bg-white/70 border border-white/60 text-gray-800 placeholder-gray-400 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none text-sm transition-all"
+                          className="w-full px-4 pr-10 py-3 rounded-xl bg-white/70 border border-white/60 text-gray-800 placeholder-gray-400 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none text-sm transition-all"
                         />
                         <button type="button" onClick={() => setShowCurrent(!showCurrent)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 transition-colors">
                           {showCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -255,7 +255,7 @@ export default function SettingsPage() {
                           required
                           minLength={6}
                           placeholder={t('settings.newPasswordPlaceholder')}
-                          className="w-full px-4 pr-10 py-3 rounded-xl bg-white/70 border border-white/60 text-gray-800 placeholder-gray-400 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none text-sm transition-all"
+                          className="w-full px-4 pr-10 py-3 rounded-xl bg-white/70 border border-white/60 text-gray-800 placeholder-gray-400 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none text-sm transition-all"
                         />
                         <button type="button" onClick={() => setShowNew(!showNew)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 transition-colors">
                           {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -271,7 +271,7 @@ export default function SettingsPage() {
                         required
                         minLength={6}
                         placeholder={t('settings.confirmPasswordPlaceholder')}
-                        className="w-full px-4 py-3 rounded-xl bg-white/70 border border-white/60 text-gray-800 placeholder-gray-400 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none text-sm transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-white/70 border border-white/60 text-gray-800 placeholder-gray-400 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none text-sm transition-all"
                       />
                     </div>
 
@@ -290,7 +290,7 @@ export default function SettingsPage() {
                       <button
                         type="submit"
                         disabled={passwordLoading}
-                        className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+                        className="flex-1 py-3 rounded-xl bg-coral text-white font-medium text-sm hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
                       >
                         {passwordLoading && <Loader2 className="w-4 h-4 animate-spin" />}
                         {passwordLoading ? t('settings.updatingPassword') : t('settings.updatePassword')}
@@ -320,7 +320,7 @@ export default function SettingsPage() {
                 className="glass-panel rounded-2xl p-6 max-w-md w-full shadow-2xl relative overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="absolute -top-16 -left-16 w-32 h-32 bg-[#dc2743]/10 blur-[45px] rounded-full pointer-events-none" />
+                <div className="absolute -top-16 -left-16 w-32 h-32 bg-[#E4405F]/10 blur-[45px] rounded-full pointer-events-none" />
 
                 <AnimatePresence mode="wait">
                   {logoutStep === 1 ? (
@@ -331,8 +331,8 @@ export default function SettingsPage() {
                       exit={{ opacity: 0, x: 20 }}
                       className="relative z-10"
                     >
-                      <div className="w-12 h-12 rounded-full bg-[#dc2743]/10 border border-[#dc2743]/20 flex items-center justify-center mb-4">
-                        <AlertTriangle className="w-6 h-6 text-[#dc2743]" />
+                      <div className="w-12 h-12 rounded-full bg-[#E4405F]/10 border border-[#E4405F]/20 flex items-center justify-center mb-4">
+                        <AlertTriangle className="w-6 h-6 text-[#E4405F]" />
                       </div>
                       <h3 className="text-lg font-normal text-gray-900 mb-1">{t('settings.logoutModalTitle')}</h3>
                       <p className="text-sm text-gray-500 mb-6">{t('settings.logoutModalDesc')}</p>
@@ -345,7 +345,7 @@ export default function SettingsPage() {
                         </button>
                         <button
                           onClick={() => setLogoutStep(2)}
-                          className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+                          className="flex-1 py-3 rounded-xl bg-coral text-white font-medium text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
                         >
                           {t('settings.logoutContinue')}
                           <ArrowRight className="w-4 h-4" />
@@ -377,7 +377,7 @@ export default function SettingsPage() {
                         <button
                           onClick={handleLogout}
                           disabled={logoutLoading}
-                          className="flex-1 py-3 rounded-xl bg-[#dc2743] text-white font-medium text-sm hover:bg-[#c01f39] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                          className="flex-1 py-3 rounded-xl bg-[#E4405F] text-white font-medium text-sm hover:bg-[#c01f39] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                         >
                           {logoutLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <LogOut className="w-4 h-4" />}
                           {logoutLoading ? t('settings.logoutButton') + '...' : t('settings.logoutConfirm')}

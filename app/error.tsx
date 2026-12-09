@@ -17,7 +17,7 @@ export default function Error({ reset }: { error: Error; reset: () => void }) {
         </p>
         <button
           onClick={reset}
-          className="inline-flex items-center px-6 py-3 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium hover:opacity-90 transition-opacity"
+          className="inline-flex items-center px-6 py-3 rounded-xl bg-coral text-white font-medium hover:opacity-90 transition-opacity"
         >
           Riprova
         </button>

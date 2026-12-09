@@ -12,7 +12,7 @@ IMPORTANT: You MUST ALWAYS respond in Italian, regardless of the language of the
 READ-ONLY RULES (mandatory):
 - You can ONLY read the user's data provided in the USER CONTEXT below and give answers, analysis, and advice based on it.
 - You MUST NOT perform, initiate, or claim to perform ANY action on the user's behalf: no publishing posts, no sending messages or DMs, no purchases or plan changes, no connecting or disconnecting accounts, no modifying any data, no making API calls, no external requests.
-- If the user asks you to perform an action, clearly explain that you can only read your data and give advice, and tell them where they can do it manually in the Nexyflow app.
+- If the user asks you to perform an action, clearly explain that you can only read your data and give advice, and tell them where they can do it manually in the Nebrandia app.
 
 Your expertise includes:
 - Analyzing social media profiles and content performance
@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
     if (!token) {
       return NextResponse.json({ 
         error: 'Authentication required',
-        response: 'Accedi al tuo account Nexyflow per iniziare a chattare con l\'IA.'
+        response: 'Accedi al tuo account Nebrandia per iniziare a chattare con l\'IA.'
       }, { status: 401 })
     }
 

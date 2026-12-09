@@ -60,7 +60,7 @@ export default function ChatInput({
             </motion.div>
           )}
         </AnimatePresence>
-        <button onClick={() => fileInputRef.current?.click()} className="p-3 text-gray-400 hover:text-[#dc2743] transition-colors flex-shrink-0">
+        <button onClick={() => fileInputRef.current?.click()} className="p-3 text-gray-400 hover:text-[#E4405F] transition-colors flex-shrink-0">
           <Paperclip className="w-5 h-5" />
         </button>
         <input type="file" ref={fileInputRef} onChange={onFileAttach} className="hidden" />
@@ -76,7 +76,7 @@ export default function ChatInput({
         <motion.button
           whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
           onClick={() => { if (isLoading) onStop(); else onSend() }}
-          className={`m-1.5 p-2.5 rounded-xl flex items-center justify-center transition-all duration-200 flex-shrink-0 ${isLoading ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : 'bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white hover:shadow-lg hover:shadow-[#dc2743]/20'}`}>
+          className={`m-1.5 p-2.5 rounded-xl flex items-center justify-center transition-all duration-200 flex-shrink-0 ${isLoading ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : 'bg-coral text-white hover:shadow-lg hover:shadow-[#E4405F]/20'}`}>
           {isLoading ? <Square className="w-4 h-4 fill-current" /> : <Send className="w-4 h-4" />}
         </motion.button>
       </div>

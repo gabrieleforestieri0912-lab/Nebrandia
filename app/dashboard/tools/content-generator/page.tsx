@@ -89,7 +89,7 @@ export default function ContentGeneratorPage() {
               onClick={() => { setActiveTool(tool.id); setResult('') }}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-normal uppercase tracking-wider transition-all flex-shrink-0 border ${
                 activeTool === tool.id
-                  ? `bg-[#dc2743]/15 text-white border-[#dc2743]/30 shadow-lg shadow-red-500/5`
+                  ? `bg-[#E4405F]/15 text-white border-[#E4405F]/30 shadow-lg shadow-red-500/5`
                   : 'bg-white/5 text-gray-400 border-white/5 hover:bg-white/10 hover:text-white'
               }`}
             >
@@ -103,10 +103,10 @@ export default function ContentGeneratorPage() {
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Input Panel */}
           <div className="bg-white/[0.04] backdrop-blur-[12px] border border-white/[0.08] rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between min-h-[420px]">
-            <div className="absolute -right-24 -top-24 w-48 h-48 bg-[#dc2743]/5 blur-[60px] rounded-full pointer-events-none" />
+            <div className="absolute -right-24 -top-24 w-48 h-48 bg-[#E4405F]/5 blur-[60px] rounded-full pointer-events-none" />
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <FileText className="w-5 h-5 text-[#dc2743]" />
+                <FileText className="w-5 h-5 text-[#E4405F]" />
                 <h2 className="font-normal text-white">Generatore AI</h2>
               </div>
               <textarea
@@ -114,13 +114,13 @@ export default function ContentGeneratorPage() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={currentTool?.placeholder}
                 rows={8}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all resize-none text-sm leading-relaxed"
+                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all resize-none text-sm leading-relaxed"
               />
             </div>
             <button
               onClick={generateContent}
               disabled={loading || !input.trim()}
-              className="w-full py-3.5 mt-4 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg shadow-red-500/10"
+              className="w-full py-3.5 mt-4 rounded-xl bg-coral text-white font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg shadow-red-500/10"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
               {loading ? 'Generazione in corso...' : 'Genera Contenuto'}
@@ -144,7 +144,7 @@ export default function ContentGeneratorPage() {
             <div className="flex-1 rounded-xl bg-white/[0.01] border border-white/5 p-5 overflow-y-auto">
               {loading ? (
                 <div className="flex flex-col items-center justify-center h-full space-y-3">
-                  <Loader2 className="w-8 h-8 animate-spin text-[#dc2743]" />
+                  <Loader2 className="w-8 h-8 animate-spin text-[#E4405F]" />
                   <p className="text-xs text-gray-500 font-medium">L&apos;AI sta scrivendo il tuo testo...</p>
                 </div>
               ) : result ? (

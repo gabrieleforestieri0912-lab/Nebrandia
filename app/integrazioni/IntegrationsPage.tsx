@@ -9,14 +9,14 @@ const platforms = [
   {
     name: 'Instagram',
     icon: InstagramIcon,
-    color: 'from-[#f09433] to-[#dc2743]',
-    bgColor: 'from-[#f09433]/10 to-[#dc2743]/10',
-    borderColor: 'border-[#dc2743]/20',
-    textColor: 'text-[#dc2743]',
+    color: 'from-coral to-coral-deep',
+    bgColor: 'from-[#B9AEF2]/10 to-[#E4405F]/10',
+    borderColor: 'border-[#E4405F]/20',
+    textColor: 'text-[#E4405F]',
     steps: [
       'Accedi al tuo account Instagram Business o Creator',
       'Vai su Impostazioni → API → Autorizzazioni',
-      'Connetti il tuo account a Nexyflow',
+      'Connetti il tuo account a Nebrandia',
       'Inizia a ricevere analisi dettagliate in tempo reale',
     ],
     benefits: ['Metriche di engagement', 'Analisi follower', 'Migliori orari di pubblicazione', 'Confronto competitor'],
@@ -31,7 +31,7 @@ const platforms = [
     steps: [
       'Accedi al tuo account TikTok',
       'Vai su Impostazioni → Privacy e sicurezza',
-      'Autorizza Nexyflow alle API di analisi',
+      'Autorizza Nebrandia alle API di analisi',
       'Analizza performance dei tuoi video',
     ],
     benefits: ['Analisi video virali', 'Tendenze hashtag', 'Crescita follower', 'Benchmark di settore'],
@@ -46,7 +46,7 @@ const platforms = [
     steps: [
       'Accedi al tuo canale YouTube',
       'Vai su Impostazioni → Canale → API',
-      'Collega il tuo canale con Nexyflow',
+      'Collega il tuo canale con Nebrandia',
       'Ottieni insight su visualizzazioni e pubblico',
     ],
     benefits: ['Analisi visualizzazioni', 'Dati demografici', 'Performance video', 'Crescita iscritti'],
@@ -65,7 +65,7 @@ const itemVariants = {
 
 export default function IntegrationsPage() {
   return (
-    <div className="min-h-screen bg-white pt-24">
+    <div className="nb-page min-h-screen pt-28">
       <div className="max-w-6xl mx-auto px-4 py-16">
         {/* Header */}
         <motion.div
@@ -73,14 +73,14 @@ export default function IntegrationsPage() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <h1 className="text-4xl md:text-5xl font-normal text-gray-900 mb-4">
+          <h1 className="nb-h2 mb-4">
             Connetti i tuoi{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888]">
+            <span className="text-transparent bg-clip-text bg-coral">
               Social Media
             </span>
           </h1>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
-            Integra Instagram, TikTok e YouTube con un click. Nexyflow analizza le tue performance
+            Integra Instagram, TikTok e YouTube con un click. Nebrandia analizza le tue performance
             e ti fornisce strategie AI personalizzate per ogni piattaforma.
           </p>
         </motion.div>
@@ -147,7 +147,7 @@ export default function IntegrationsPage() {
                     <div className="mt-6 pt-6 border-t border-gray-200">
                       <Link
                         href="/dashboard/connect"
-                        className="inline-flex items-center gap-2 text-sm font-normal text-gray-900 hover:text-[#dc2743] transition-colors"
+                        className="inline-flex items-center gap-2 text-sm font-normal text-gray-900 hover:text-[#E4405F] transition-colors"
                       >
                         Vai alla dashboard
                         <ArrowRight size={14} />

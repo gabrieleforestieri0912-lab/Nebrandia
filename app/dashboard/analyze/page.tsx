@@ -52,7 +52,7 @@ export default function AnalyzePage() {
       icon: InstagramIcon,
       color: "from-pink-500 to-purple-500",
       placeholder: "Inserisci username Instagram...",
-      gradient: "from-[#f09433] via-[#dc2743] to-[#bc1888]",
+      gradient: "from-[#B9AEF2] via-[#E4405F] to-[#C42A4A]",
     },
     {
       id: "tiktok",
@@ -132,7 +132,7 @@ export default function AnalyzePage() {
 
         {/* Input Card */}
         <div className="bg-white/[0.04] backdrop-blur-[12px] transition-all duration-200 hover:bg-white/[0.07] hover:border-white/[0.14] hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 border border-white/[0.08] rounded-2xl p-6 relative overflow-hidden">
-          <div className="absolute -right-24 -top-24 w-48 h-48 bg-[#dc2743]/5 blur-[60px] rounded-full pointer-events-none" />
+          <div className="absolute -right-24 -top-24 w-48 h-48 bg-[#E4405F]/5 blur-[60px] rounded-full pointer-events-none" />
           <div className="flex gap-2 mb-6 overflow-x-auto pb-1 scrollbar-thin">
             {platforms.map((p) => (
               <button
@@ -162,12 +162,12 @@ export default function AnalyzePage() {
               placeholder={
                 platforms.find((p) => p.id === platform)?.placeholder
               }
-              className="flex-1 px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:border-[#dc2743] focus:ring-2 focus:ring-[#dc2743]/20 outline-none transition-all text-sm"
+              className="flex-1 px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:border-[#E4405F] focus:ring-2 focus:ring-[#E4405F]/20 outline-none transition-all text-sm"
             />
             <button
               onClick={handleAnalyze}
               disabled={loading || !url.trim()}
-              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] text-white font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg shadow-red-500/10"
+              className="px-6 py-3.5 rounded-xl bg-coral text-white font-medium text-sm hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg shadow-red-500/10"
             >
               {loading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -197,9 +197,9 @@ export default function AnalyzePage() {
 
             {/* Profile Summary Card */}
             <div className="bg-white/[0.04] backdrop-blur-[12px] transition-all duration-200 hover:bg-white/[0.07] hover:border-white/[0.14] hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 border border-white/[0.08] rounded-2xl p-6 shadow-xl relative overflow-hidden">
-              <div className="absolute -right-32 -top-32 w-64 h-64 bg-[#dc2743]/5 blur-[70px] rounded-full pointer-events-none" />
+              <div className="absolute -right-32 -top-32 w-64 h-64 bg-[#E4405F]/5 blur-[70px] rounded-full pointer-events-none" />
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 rounded-2xl bg-linear-to-br from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white text-xl font-normal shadow-lg shadow-black/20">
+                <div className="w-16 h-16 rounded-2xl bg-coral flex items-center justify-center text-white text-xl font-normal shadow-lg shadow-black/20">
                   {data.profile.displayName?.charAt(0)?.toUpperCase() || "?"}
                 </div>
                 <div>
@@ -271,8 +271,8 @@ export default function AnalyzePage() {
                       key={i}
                       className="flex items-start gap-3 bg-white/1 hover:bg-white/2 border border-white/[0.08] rounded-xl p-3.5 transition-colors"
                     >
-                      <div className="p-1 bg-[#dc2743]/10 border border-[#dc2743]/15 rounded-lg shrink-0">
-                        <Lightbulb className="w-4 h-4 text-[#dc2743]" />
+                      <div className="p-1 bg-[#E4405F]/10 border border-[#E4405F]/15 rounded-lg shrink-0">
+                        <Lightbulb className="w-4 h-4 text-[#E4405F]" />
                       </div>
                       <span className="text-sm text-gray-300 leading-relaxed">
                         {tip}
@@ -284,7 +284,7 @@ export default function AnalyzePage() {
 
             {/* Detailed text analysis */}
             <div className="bg-white/[0.04] backdrop-blur-[12px] transition-all duration-200 hover:bg-white/[0.07] hover:border-white/[0.14] hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 border border-white/[0.08] rounded-2xl p-6 relative overflow-hidden">
-              <div className="absolute -left-16 -bottom-16 w-36 h-36 bg-[#dc2743]/5 blur-2xl rounded-full pointer-events-none" />
+              <div className="absolute -left-16 -bottom-16 w-36 h-36 bg-[#E4405F]/5 blur-2xl rounded-full pointer-events-none" />
               <h2 className="text-lg font-normal text-white mb-3 relative z-10">
                 Analisi Strategica Dettagliata
               </h2>
