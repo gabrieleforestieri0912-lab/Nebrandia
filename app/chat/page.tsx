@@ -13,6 +13,7 @@ import ChatMessage from '@/components/chat/ChatMessage'
 import ChatInput from '@/components/chat/ChatInput'
 import DeleteConfirmModal from '@/components/chat/DeleteConfirmModal'
 import ChatTour, { hasTourCompleted, ReplayTourButton } from '@/components/chat/ChatTour'
+import WorkspaceTheme from '@/components/WorkspaceTheme'
 
 const STORAGE_KEY = 'nebrandia_chats'
 
@@ -260,6 +261,7 @@ export default function ChatPage() {
 
   return (
     <div className="h-screen flex bg-ink/[0.03] text-ink">
+      <WorkspaceTheme />
       {!isSidebarOpen && (
         <>
           <button onClick={() => setIsSidebarOpen(true)} className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-paper rounded-lg shadow-md">

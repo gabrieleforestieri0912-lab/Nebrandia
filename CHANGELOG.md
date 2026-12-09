@@ -4,6 +4,22 @@ Tutte le modifiche rilevanti a Nebrandia (ex Nexyflow). Il formato segue [Keep a
 
 La versione pubblica e sintetica di questo file è la pagina `/changelog` (dati in `lib/changelog-data.ts`): quando aggiungi una versione, aggiorna entrambi.
 
+## [0.5.0] - 2026-12-09
+
+Pubblicazione su più account e landing sempre chiara.
+
+### Aggiunto
+
+- **Pubblica** (`/dashboard/publish`): scrivi un post una volta e pubblicalo insieme su tutti gli account scelti (Instagram, TikTok, YouTube, LinkedIn, Facebook, Threads, X, Pinterest, Bluesky), subito o a un'ora programmata. Mostra i limiti di caratteri per piattaforma, avvisa quando una piattaforma richiede un'immagine o un video, riporta l'esito per ogni account e tiene lo storico delle pubblicazioni.
+- **Gruppi di account**: ogni gruppo contiene un account per piattaforma; più gruppi permettono di gestire più profili della stessa piattaforma (es. personale e aziendale). Gruppi per piano: Free 1, Pro 2, Business 5.
+- Il collegamento degli account avviene sulla pagina sicura di Ayrshare (`lib/publishing/ayrshare.ts`): Nebrandia non vede né salva le password dei social.
+- Dal calendario editoriale, "Pubblica" apre il compositore con titolo e note del contenuto.
+- API `GET/POST /api/publishing/accounts`, `DELETE /api/publishing/accounts/[id]`, `POST /api/publishing/accounts/[id]/link`, `GET/POST /api/publishing/posts`; tabelle `publishing_profiles` e `publications` (`supabase-publishing-migration.sql`).
+
+### Modificato
+
+- La landing e le pagine pubbliche restano sempre in tema chiaro; il tema scuro vale solo nello spazio di lavoro (dashboard, impostazioni, chat). Tolto l'interruttore dalla navbar della landing.
+
 ## [0.4.0] - 2026-12-09
 
 Tema scuro, versione inglese e ritorno al logo arancione-ciano.

@@ -12,6 +12,9 @@ Vanno in `.env` in locale (il file è in `.gitignore`) e in Vercel > Project Set
 | `SUPABASE_SERVICE_ROLE_KEY` | **Segreta** | Solo lato server |
 | `JWT_SECRET` | **Segreta** | Genera con `openssl rand -hex 32` |
 | `OPENAI_API_KEY` | **Segreta** | Unico provider AI supportato |
+| `AYRSHARE_API_KEY` | **Segreta** | Pubblicazione multi-account. Serve il piano Ayrshare con profili utente (Business). Senza, la pagina Pubblica mostra un avviso |
+| `AYRSHARE_PRIVATE_KEY` | **Segreta** | Chiave privata per la pagina di collegamento degli account (i ritorni a capo possono essere scritti come `\n`) |
+| `AYRSHARE_DOMAIN` | Pubblica | Dominio assegnato da Ayrshare alla pagina di collegamento |
 | `OPENAI_MODEL` | Opzionale | Predefinito `gpt-4o-mini` |
 | `GOOGLE_CLIENT_ID`, `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Pubblica | Login con Google |
 | `GOOGLE_CLIENT_SECRET` | **Segreta** | |
@@ -47,6 +50,12 @@ Il remote locale punta a `github.com/gabrieleforestieri0912-lab/Nebrandia`. Il v
 - **Instagram, TikTok, YouTube**: aggiorna redirect URI e domini autorizzati (`INSTAGRAM_REDIRECT_URI`).
 - **Supabase Auth**: aggiungi il dominio agli Allowed Redirect URLs.
 - **Resend**: le email partono da `onboarding@resend.dev`; per usare `hello@nebrandia.it` verifica il dominio su Resend e aggiorna `from` in `lib/email.ts`, `app/api/contact/route.ts` e `app/api/auth/send-code/route.ts`.
+
+## Pubblicazione multi-account (Ayrshare)
+
+1. Esegui `supabase-publishing-migration.sql` nell'SQL editor di Supabase (crea `publishing_profiles` e `publications`).
+2. Su Ayrshare attiva i profili utente, scarica la chiave privata e annota il dominio di collegamento.
+3. Aggiungi `AYRSHARE_API_KEY`, `AYRSHARE_PRIVATE_KEY` e `AYRSHARE_DOMAIN` su Vercel e rifai il deploy.
 
 ## Cron Jobs
 

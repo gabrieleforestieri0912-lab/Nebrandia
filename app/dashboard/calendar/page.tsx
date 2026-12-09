@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Lightbulb, Plus, Trash2, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Lightbulb, Plus, Send, Trash2, X } from 'lucide-react'
 import ProtectedRoute from '@/components/ProtectedRoute'
 import { useAuth } from '@/context/AuthContext'
 import {
@@ -407,9 +407,17 @@ function PostDialog({
 
         <div className="mt-6 flex items-center justify-between gap-3">
           {exists ? (
+            <span className="flex items-center gap-1">
+            <Link
+              href={`/dashboard/publish?text=${encodeURIComponent([draft.title, draft.notes].filter(Boolean).join('\n\n'))}`}
+              className="inline-flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-ink/70 transition-colors hover:bg-tide/15 hover:text-ink"
+            >
+              <Send size={15} /> {tx({ it: 'Pubblica', en: 'Publish' })}
+            </Link>
             <button type="button" onClick={() => onDelete(draft.id)} className="inline-flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-ink/60 transition-colors hover:bg-flame/15 hover:text-flame">
               <Trash2 size={15} /> {tx({ it: "Elimina", en: "Delete" })}
             </button>
+            </span>
           ) : <span />}
           <div className="flex gap-2">
             <button type="button" onClick={onClose} className="rounded-xl px-4 py-2.5 text-sm text-ink/70 hover:bg-ink/10 hover:text-ink transition-colors">{tx({ it: "Annulla", en: "Cancel" })}</button>

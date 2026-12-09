@@ -2,11 +2,13 @@ import Sidebar from '@/components/Sidebar'
 import MobileNav from '@/components/MobileNav'
 import OnboardingWizard from '@/components/OnboardingWizard'
 import DashboardHeader from '@/components/DashboardHeader'
+import WorkspaceTheme from '@/components/WorkspaceTheme'
 
 /** Cornice comune dello spazio di lavoro: sidebar, intestazione e navigazione mobile. */
 export default function WorkspaceShell({ children, onboarding = true }: { children: React.ReactNode; onboarding?: boolean }) {
   return (
     <>
+      <WorkspaceTheme />
       {onboarding && <OnboardingWizard />}
       <div className="min-h-screen relative overflow-hidden bg-mist">
         {/* One quiet tide glow: the workspace stays calm so the data can speak */}

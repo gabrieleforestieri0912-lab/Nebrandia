@@ -52,6 +52,13 @@ Il salvataggio è automatico a ogni modifica.
 
 Il piano Free include 3 richieste AI al giorno; i piani a pagamento non hanno limite.
 
+## Pubblica: più account insieme (`/dashboard/publish`)
+
+- Compositore unico: testo, link a immagini o video, scelta degli account, pubblicazione immediata o programmata.
+- Controlli prima dell'invio: limite di caratteri per piattaforma, media obbligatori per Instagram, TikTok, YouTube e Pinterest.
+- Esito per ogni account, con link al post pubblicato, e storico delle ultime pubblicazioni.
+- Gruppi di account (uno per piattaforma ciascuno) per gestire più profili della stessa piattaforma. Il collegamento passa dalla pagina di Ayrshare.
+
 ## Misura: Analytics e strategia
 
 - **Profili collegati** (`/dashboard/connect`): collega Instagram, TikTok e YouTube. Senza chiavi API configurate vengono mostrati dati simulati coerenti.

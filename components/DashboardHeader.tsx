@@ -25,6 +25,7 @@ const CRUMBS: Record<string, { it: string; en: string }> = {
   '/dashboard/analytics/instagram': { it: 'Analytics Instagram', en: 'Instagram analytics' },
   '/dashboard/analytics/tiktok': { it: 'Analytics TikTok', en: 'TikTok analytics' },
   '/dashboard/analytics/youtube': { it: 'Analytics YouTube', en: 'YouTube analytics' },
+  '/dashboard/publish': { it: 'Pubblica', en: 'Publish' },
   '/dashboard/strategy': { it: 'Strategia', en: 'Strategy' },
   '/dashboard/brand': { it: 'Brand kit', en: 'Brand kit' },
   '/dashboard/calendar': { it: 'Calendario editoriale', en: 'Editorial calendar' },

@@ -56,9 +56,13 @@ Nebrandia/
 3. Il sito pubblico non ha un selettore di lingua. L'utente la cambia nelle Impostazioni: `setLanguage` riscrive il cookie (`nb_lang_src=user`) e chiama `router.refresh()`.
 4. Le route AI aggiungono al prompt di sistema `replyLanguageNote(requestLang(request))`, così le risposte arrivano nella lingua dello spazio di lavoro.
 
-**Tema.** `data-theme` su `<html>`, impostato da `THEME_SCRIPT` prima del paint in base a `localStorage.nb_theme` o alla preferenza del sistema. Il variant Tailwind `dark:` è legato a `[data-theme="dark"]`.
+**Tema.** Solo nello spazio di lavoro (`/dashboard`, `/settings`, `/chat`): le pagine pubbliche sono sempre chiare. `components/WorkspaceTheme.tsx` applica il tema scelto entrando nello spazio di lavoro e torna al chiaro uscendone. `data-theme` su `<html>`, impostato da `THEME_SCRIPT` prima del paint in base a `localStorage.nb_theme` o alla preferenza del sistema. Il variant Tailwind `dark:` è legato a `[data-theme="dark"]`.
 
 **Spazio di lavoro.** Chi ha il cookie `token` e apre `/`, `/login` o `/register` viene reindirizzato a `/dashboard` da `proxy.ts`. Dashboard e Impostazioni condividono `components/WorkspaceShell.tsx` (sidebar, intestazione con ricerca, tema e notifiche, navigazione mobile).
+
+## Pubblicazione
+
+`lib/publishing/ayrshare.ts` parla con Ayrshare: un profilo Ayrshare per ogni gruppo di account (`publishing_profiles.profile_key`), link firmato per collegare i social, `POST /post` per pubblicare. `POST /api/publishing/posts` raggruppa gli account scelti per gruppo e chiama Ayrshare in parallelo, poi salva esito e contenuto in `publications`.
 
 ## Autenticazione
 

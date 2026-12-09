@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { Search, LayoutDashboard, BarChart3, Lightbulb, FileText, Link2, Sparkles, Settings, Command, Fingerprint, CalendarDays } from 'lucide-react'
+import { Search, LayoutDashboard, BarChart3, Lightbulb, FileText, Link2, Sparkles, Settings, Command, Fingerprint, CalendarDays, Send } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/context/LanguageContext'
 
@@ -16,6 +16,7 @@ const actions: Action[] = [
   { id: 'dashboard', label: { it: 'Dashboard', en: 'Dashboard' }, icon: LayoutDashboard, href: '/dashboard' },
   { id: 'brand', label: { it: 'Brand kit', en: 'Brand kit' }, icon: Fingerprint, href: '/dashboard/brand' },
   { id: 'calendar', label: { it: 'Calendario editoriale', en: 'Editorial calendar' }, icon: CalendarDays, href: '/dashboard/calendar' },
+  { id: 'publish', label: { it: 'Pubblica', en: 'Publish' }, icon: Send, href: '/dashboard/publish' },
   { id: 'analytics', label: { it: 'Analytics', en: 'Analytics' }, icon: BarChart3, href: '/dashboard/analytics' },
   { id: 'strategy', label: { it: 'Strategia', en: 'Strategy' }, icon: Lightbulb, href: '/dashboard/strategy' },
   { id: 'content', label: { it: 'Studio AI', en: 'AI studio' }, icon: FileText, href: '/dashboard/tools/content-generator' },

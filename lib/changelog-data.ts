@@ -20,6 +20,18 @@ export const KIND_LABEL: Record<Lang, Record<ChangeKind, string>> = {
 export const changelogByLang: Record<Lang, ChangelogEntry[]> = {
   it: [
     {
+      version: '0.5.0',
+      date: '2026-12-09',
+      title: 'Pubblica su più account insieme',
+      summary: 'Scrivi un post una volta e pubblicalo su tutti i tuoi profili nello stesso momento, o programmalo.',
+      changes: [
+        { kind: 'new', text: 'Nuova pagina Pubblica: un solo compositore per Instagram, TikTok, YouTube, LinkedIn, Facebook, Threads, X, Pinterest e Bluesky.' },
+        { kind: 'new', text: 'Gruppi di account per gestire più profili della stessa piattaforma, come personale e aziendale.' },
+        { kind: 'new', text: 'Dal calendario puoi aprire un contenuto direttamente nel compositore.' },
+        { kind: 'improved', text: 'Il sito pubblico resta sempre chiaro; il tema scuro vale nello spazio di lavoro.' },
+      ],
+    },
+    {
       version: '0.4.0',
       date: '2026-12-09',
       title: 'Tema scuro, inglese e il logo di sempre',
@@ -72,6 +84,18 @@ export const changelogByLang: Record<Lang, ChangelogEntry[]> = {
     },
   ],
   en: [
+    {
+      version: '0.5.0',
+      date: '2026-12-09',
+      title: 'Publish to several accounts at once',
+      summary: 'Write a post once and publish it to all your profiles at the same moment, or schedule it.',
+      changes: [
+        { kind: 'new', text: 'New Publish page: one composer for Instagram, TikTok, YouTube, LinkedIn, Facebook, Threads, X, Pinterest and Bluesky.' },
+        { kind: 'new', text: 'Account groups let you run several profiles on the same platform, such as personal and business.' },
+        { kind: 'new', text: 'Open a calendar post straight in the composer.' },
+        { kind: 'improved', text: 'The public site always stays light; dark mode applies inside the workspace.' },
+      ],
+    },
     {
       version: '0.4.0',
       date: '2026-12-09',

@@ -7,7 +7,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import Logo from '@/components/brand/Logo'
-import ThemeToggle from '@/components/ThemeToggle'
 import { useLanguage } from '@/context/LanguageContext'
 
 const LINKS = {
@@ -73,7 +72,6 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <ThemeToggle className="mr-1" />
             {loading ? (
               <div className="hidden md:block h-10 w-28 rounded-xl bg-line/60 animate-pulse" />
             ) : user ? (

@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useAuth } from '@/context/AuthContext'
 import {
   LayoutDashboard, BarChart3, Lightbulb, FileText,
-  Link2, Sparkles, Settings, CreditCard, Calendar, Fingerprint, CalendarDays
+  Link2, Sparkles, Settings, CreditCard, Calendar, Fingerprint, CalendarDays, Send
 } from 'lucide-react'
 import Image from 'next/image'
 import { BrandMark } from '@/components/brand/Logo'
@@ -21,6 +21,7 @@ const brandNav = [
 
 const aiNav = [
   { href: '/dashboard/tools/content-generator', label: { it: 'Studio AI', en: 'AI studio' }, icon: FileText, color: '#0FA9C6' },
+  { href: '/dashboard/publish', label: { it: 'Pubblica', en: 'Publish' }, icon: Send, color: '#FF5A1F' },
   { href: '/dashboard/auto-content', label: { it: 'Piano editoriale AI', en: 'AI content plan' }, icon: Calendar, color: '#0FA9C6' },
   { href: '/dashboard/analyze', label: { it: 'Analizza profilo', en: 'Profile analysis' }, icon: Sparkles, color: '#FF5A1F' },
 ]
